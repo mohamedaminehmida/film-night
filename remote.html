@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050608">
+<title>BIB · Cinema Remote</title>
+<style>
+:root{--bg:#06070a;--card:#101319;--card2:#161a22;--line:#252a35;--tx:#f3f5f8;--mute:#8e96a3;--sig:#7fe3c2;--gold:#ffd36b;--red:#ff4d5e;--amber:#ffc65a;--mono:ui-monospace,'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden}
+body{padding:max(12px,env(safe-area-inset-top)) 14px 48px;max-width:540px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(6,7,10,.94);backdrop-filter:blur(10px);padding-top:6px}
+.hd-l h1{font:800 13px var(--mono);letter-spacing:.22em;color:var(--tx)}
+.hd-l small{display:flex;align-items:center;gap:6px;margin-top:3px;font:700 10.5px var(--mono);color:var(--mute)}
+.hd-l i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.hd-l.on i{background:var(--sig);box-shadow:0 0 8px var(--sig)}
+.set-open{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid rgba(127,227,194,.45);background:#101c1a;color:var(--sig);font:700 13px system-ui,sans-serif;cursor:pointer}
+.gate{display:none;margin:48px auto;max-width:340px;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 18px}
+.gate h2{font:700 15px var(--mono);letter-spacing:.14em;margin-bottom:8px}
+.gate p{font-size:13px;color:var(--mute)}
+.gate input{margin:14px auto;width:100%;max-width:210px;text-align:center;font:800 24px var(--mono);letter-spacing:.3em;padding:10px;border-radius:10px;border:1px solid var(--line);background:#07080b;color:#fff}
+.gate button{padding:11px 26px;border-radius:10px;border:0;background:var(--sig);color:#04120d;font-weight:800;cursor:pointer}
+.err{color:var(--red);font-size:12.5px;min-height:1.3em;margin-top:10px}
+.now{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin:12px 0}
+.now div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.now span{display:block;font:700 10px var(--mono);letter-spacing:.16em;color:var(--mute)}
+.now b{display:block;margin-top:3px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db-pill{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;background:rgba(255,211,107,.16);border:1px solid rgba(255,211,107,.45);color:var(--gold);font:700 10.5px var(--mono);vertical-align:1px}
+.ctl-grid{display:grid;gap:10px}
+.ctl-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.act{position:relative;overflow:hidden;border:0;border-radius:14px;padding:16px 14px;text-align:left;cursor:pointer;font:800 17px system-ui,sans-serif;transition:transform .1s,opacity .15s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.act:active{transform:scale(.98)}
+.act small{display:block;margin-top:3px;font:600 11.5px system-ui,sans-serif;opacity:.82}
+.act::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.28);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.act.ing::after{transform:scaleX(1);transition:transform 3s linear}
+.act.wt{background:linear-gradient(135deg,#c3bcff,#8b80f6);color:#0d0924}
+.act.go{background:linear-gradient(135deg,#97f2d3,#55cfa7);color:#04150f;padding:18px 14px;font-size:19px}
+.act.go.warn{background:linear-gradient(135deg,#ffb56b,#e65b4f);color:#1f0602}
+.act.pa{background:linear-gradient(135deg,#ff808b,#eb4758);color:#1f0206;text-align:center;padding:16px 8px}
+.act.re{background:linear-gradient(135deg,#ffd98a,#f2b846);color:#1d1202;text-align:center;padding:16px 8px}
+.act.en{background:linear-gradient(135deg,#2a2f3a,#181b22);color:#f3f5f8;border:1px solid #3a404d;text-align:center;padding:16px 8px}
+.act.cur{box-shadow:0 0 0 2px #fff,0 8px 24px rgba(127,227,194,.22)}
+h2{margin:20px 0 8px;font:700 10.5px var(--mono);letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+.ftime{display:flex;align-items:baseline;justify-content:space-between;font:800 24px var(--mono)}
+.ftime small{font:600 13px var(--mono);color:var(--mute)}
+.fbar{position:relative;margin:12px 0 6px;height:28px;cursor:pointer;touch-action:none}
+.fbar::before{content:'';position:absolute;left:0;right:0;top:12px;height:5px;border-radius:3px;background:#262b36}
+.fbar i{position:absolute;left:0;top:12px;height:5px;border-radius:3px;background:var(--sig);width:0}
+.fbar u{position:absolute;top:4px;width:2px;height:20px;background:var(--gold);display:none}
+.fbar b{position:absolute;top:5px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(127,227,194,.3);left:0}
+.fsub{display:flex;justify-content:space-between;font:600 11.5px var(--mono);color:var(--mute)}
+.seek{display:none;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:center;margin-top:10px}
+.seek.show{display:grid}
+.row{display:grid;gap:7px}.row.five{grid-template-columns:repeat(5,1fr);margin-top:10px}.row.two{grid-template-columns:1fr 1fr}.row.four{grid-template-columns:repeat(4,1fr)}
+.btn{background:#090b0f;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 6px;font:700 13px system-ui,sans-serif;min-height:42px;cursor:pointer}
+.btn:active{background:#191e28}
+.btn.sig{border-color:rgba(127,227,194,.5);color:var(--sig);background:rgba(127,227,194,.08)}
+.btn.gold{border-color:rgba(255,211,107,.5);color:var(--gold);background:rgba(255,211,107,.08)}
+.vrow{display:grid;grid-template-columns:86px 38px 1fr 58px;align-items:center;gap:8px;margin-bottom:8px}
+.vrow.nbtn{grid-template-columns:96px 1fr 58px}
+.vrow b{font-size:13px}.vrow span{font:700 12.5px var(--mono);text-align:right;color:var(--sig)}
+input[type=range]{width:100%;accent-color:var(--sig)}
+.mt{height:34px;border-radius:8px;border:1px solid var(--line);background:#07080b;font-size:15px;cursor:pointer}
+.mt.on{background:#331015;border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#090b0f;color:var(--tx);font:700 12px var(--mono);cursor:pointer}
+.chip.cur{border-color:var(--gold);color:var(--gold);background:rgba(255,211,107,.12)}
+.chip.sig.cur{border-color:var(--sig);color:var(--sig);background:rgba(127,227,194,.12)}
+.subnow{margin-top:8px;min-height:46px;padding:10px 12px;border-radius:10px;background:#07080b;border:1px solid var(--line);text-align:center;font:700 14.5px/1.35 system-ui,sans-serif;color:#fff}
+.subnow:empty::before{content:'(no subtitle on screen right now)';color:var(--mute);font-weight:500;font-size:12.5px}
+.note{font-size:12px;color:var(--mute);line-height:1.45}
+
+/* Fullscreen Settings Drawer / Modal */
+#setModal{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;background:var(--bg)}
+#setModal.open{display:flex}
+.sm-hd{display:flex;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.sm-hd h2{margin:0;font:800 14px var(--mono);letter-spacing:.18em;color:var(--tx)}
+.sm-close{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,77,94,.5);background:rgba(255,77,94,.12);color:#ff9aa4;font:700 13px system-ui,sans-serif;cursor:pointer}
+.sm-body{flex:1;overflow-y:auto;padding:14px 14px 48px;max-width:540px;width:100%;margin:0 auto;display:grid;gap:14px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.tg:first-child{border-top:0;padding-top:0}
+.sw{position:relative;width:50px;height:28px;flex:none}.sw input{opacity:0;width:0;height:0}
+.sw i{position:absolute;inset:0;border-radius:14px;background:#2a303c;transition:.2s;cursor:pointer}
+.sw i::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--sig)}.sw input:checked+i::after{transform:translateX(22px)}
+label.fld{display:grid;gap:5px;font-size:12.5px;color:var(--mute);margin-top:8px}
+input.in,select.in{width:100%;background:#07080b;border:1px solid var(--line);color:#fff;border-radius:9px;padding:10px;font:14px system-ui,sans-serif}
+.trk{display:inline-flex;gap:5px}
+.trk button{padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:#080a0e;color:var(--mute);font:700 11.5px system-ui;cursor:pointer}
+.trk button.cur{border-color:var(--sig);color:var(--sig);background:rgba(127,227,194,.10)}
+.log{font:11.5px/1.5 var(--mono);color:var(--mute);white-space:pre-wrap;word-break:break-word}
+#confirmModal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,5,9,.82);backdrop-filter:blur(8px)}
+#confirmModal.open{display:flex}
+.cf-box{width:100%;max-width:400px;background:var(--card);border:1px solid rgba(255,107,107,.55);border-radius:18px;padding:20px 18px;box-shadow:0 24px 64px rgba(0,0,0,.78);display:grid;gap:12px}
+.cf-box h3{font:800 16px var(--mono);letter-spacing:.08em;color:#ffd36b}
+.cf-box p{font-size:14px;line-height:1.5;color:#dbe1ea}
+.btn.danger{border-color:rgba(255,77,94,.65);background:linear-gradient(135deg,#ff6b78,#d93848);color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd-l" id="hdStat">
+    <h1>BIB · CINEMA REMOTE</h1>
+    <small><i></i><span id="projStat">CONNECTING…</span></small>
+  </div>
+  <button type="button" class="set-open" id="openSettings">⚙ Settings</button>
+</header>
+
+<div class="gate" id="gate">
+  <h2>ENTER ACCESS PIN</h2>
+  <p>Enter the 6-digit PIN shown in the laptop server window (or scan the QR code).</p>
+  <input id="code" inputmode="numeric" maxlength="6" autocomplete="off">
+  <div><button id="codeOk" type="button">Unlock Remote</button></div>
+  <p class="err" id="codeErr"></p>
+</div>
+
+<main id="app">
+  <div class="now">
+    <div><span>ON PROJECTOR</span><b id="stMode">—</b></div>
+    <div><span>FILM <span class="db-pill" id="dbBadge">+0 dB</span></span><b id="stFilm">0:00 / --:--</b></div>
+  </div>
+
+  <!-- Core Screening Controls -->
+  <div class="ctl-grid">
+    <button type="button" class="act wt" data-a="waiting">
+      ◐ WAITING SCREEN
+      <small>Loop BIB pre-show waiting slides + music (pauses film)</small>
+    </button>
+
+    <button type="button" class="act go" data-a="start_or_resume" id="btnResumeMain">
+      ▶ START / RESUME FILM
+      <small id="resumeHint">Starts Countdown → Film automatically (or "We're Back" when resuming)</small>
+    </button>
+
+    <div class="ctl-row3">
+      <button type="button" class="act pa" data-a="pause">❚❚ PAUSE<small>Signal Lost</small></button>
+      <button type="button" class="act re" data-a="resume">▶ RESUME<small>Back to Film</small></button>
+      <button type="button" class="act en" data-a="finish">■ FINISH<small>Full Ending #2</small></button>
+    </div>
+    <button type="button" class="act wt" data-a="outro_pip" style="border-color:rgba(95,196,255,.45)">
+      ◳ PIP ENDING #1 (FILM TOP-RIGHT)
+      <small>Auto at 1:24:02 → minimizes film top-right until 1:25:03</small>
+    </button>
+  </div>
+  <p class="note" id="holdHint" style="margin-top:8px;min-height:1.4em">Safety Hold (3.0s) active: hold any main button for 3 seconds to trigger.</p>
+
+  <!-- Scrubber -->
+  <h2>FILM TIMELINE</h2>
+  <div class="card">
+    <div class="ftime"><span id="fCur">0:00</span><small id="fDur">/ --:--</small></div>
+    <div class="fbar" id="fBar"><i id="fFill"></i><u id="fPick"></u><b id="fKnob"></b></div>
+    <div class="fsub"><span id="fPlayState">—</span><span id="fLeft"></span></div>
+    <div class="seek" id="seekBox"><b id="seekLbl">Seek…</b><button type="button" class="btn sig" id="seekOk">Go</button><button type="button" class="btn" id="seekNo">Cancel</button></div>
+    <div class="row five">
+      <button type="button" class="btn" data-off="-30000">−30s</button>
+      <button type="button" class="btn" data-off="-10000">−10s</button>
+      <button type="button" class="btn sig" id="fTog">⏯</button>
+      <button type="button" class="btn" data-off="10000">+10s</button>
+      <button type="button" class="btn" data-off="30000">+30s</button>
+    </div>
+  </div>
+
+  <!-- Quick Audio + dB Boost -->
+  <h2>SOUND &amp; dB BOOST</h2>
+  <div class="card">
+    <div class="vrow"><b>🎬 Film</b><button type="button" class="mt" id="mFilm">🔊</button><input type="range" min="0" max="100" step="5" id="qVolFilm"><span id="qVolFilmV">100%</span></div>
+    <div class="vrow nbtn"><b>🚀 Boost</b><input type="range" min="0" max="24" step="0.5" id="qBoost"><span id="qBoostV" style="color:var(--gold)">+0 dB</span></div>
+    <div class="chips" id="qBoostChips">
+      <button type="button" class="chip" data-db="0">0 dB</button>
+      <button type="button" class="chip" data-db="6">+6 dB</button>
+      <button type="button" class="chip" data-db="12">+12 dB</button>
+      <button type="button" class="chip" data-db="18">+18 dB</button>
+      <button type="button" class="chip" data-db="24">+24 dB</button>
+    </div>
+  </div>
+
+  <!-- Live Subtitles Preview + Quick Sync -->
+  <h2>ENGLISH SUBTITLES LIVE</h2>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <span class="note" id="qSubMeta">—</span>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="btn" style="padding:6px 10px;min-height:34px" data-soff="-500">−0.5s</button>
+        <button type="button" class="btn" style="padding:6px 10px;min-height:34px" id="qSyncVal">0.0s</button>
+        <button type="button" class="btn" style="padding:6px 10px;min-height:34px" data-soff="500">+0.5s</button>
+      </div>
+    </div>
+    <div class="subnow" id="subNow"></div>
+  </div>
+
+  <div class="row two" style="margin-top:14px">
+    <button type="button" class="btn sig" id="openSettings2">⚙ Open All Settings</button>
+    <button type="button" class="btn" id="btnFullscreen">⛶ Force Fullscreen</button>
+  </div>
+</main>
+
+<!-- RESTART CONFIRMATION POP-UP -->
+<div id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="cf-box">
+    <h3 id="confirmTitle">↻ RESTART FROM COUNTDOWN?</h3>
+    <p>Do you confirm restarting everything from the countdown? The film will pause, rewind to <b>0:00</b>, and restart from the beginning.</p>
+    <div class="row two" style="margin-top:4px">
+      <button type="button" class="btn" id="confirmCancel">Cancel</button>
+      <button type="button" class="btn danger" id="confirmRestartOk">Yes, Restart</button>
+    </div>
+  </div>
+</div>
+
+<!-- FULL SETTINGS MODAL -->
+<div id="setModal" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="sm-hd">
+    <h2>⚙ CINEMA SETTINGS</h2>
+    <button type="button" class="sm-close" id="closeSettings">✕ Close Settings</button>
+  </div>
+  <div class="sm-body">
+
+    <!-- 1. Subtitles Section -->
+    <div class="card">
+      <div class="tg">
+        <span><b>English Subtitles ON</b><small class="note" id="sSubFile" style="display:block">—</small></span>
+        <label class="sw"><input type="checkbox" id="sSubOn"><i></i></label>
+      </div>
+      <label class="fld">Subtitle File (.srt / .vtt in BIB-Cinema/)
+        <select class="in" id="sSubPick"></select>
+      </label>
+      <div class="row two" style="margin-top:8px">
+        <button type="button" class="btn" id="sSubDemo">👁 Test Subtitle (6s)</button>
+        <button type="button" class="btn" id="sSubReload">↻ Reload .srt</button>
+      </div>
+
+      <h2 style="margin-top:16px">SUBTITLE SYNCHRONIZATION</h2>
+      <div class="row four">
+        <button type="button" class="btn" data-soff="-5000">−5.0s</button>
+        <button type="button" class="btn" data-soff="-500">−0.5s</button>
+        <button type="button" class="btn" data-soff="500">+0.5s</button>
+        <button type="button" class="btn" data-soff="5000">+5.0s</button>
+      </div>
+      <div class="row four" style="margin-top:6px">
+        <button type="button" class="btn" data-soff="-100">−0.1s</button>
+        <button type="button" class="btn gold" id="sSyncReset" style="grid-column:span 2">Reset 0.0 s (<span id="sSyncCur">0.0 s</span>)</button>
+        <button type="button" class="btn" data-soff="100">+0.1s</button>
+      </div>
+      <p class="note" style="margin-top:6px">If English text appears <b>too early</b>, add <b>+0.5s</b>. If it appears <b>too late</b>, subtract <b>−0.5s</b>.</p>
+
+      <h2 style="margin-top:16px">SUBTITLE SIZE, POSITION &amp; BACKGROUND</h2>
+      <div class="vrow nbtn"><b>🔠 Size</b><input type="range" min="20" max="140" step="2" id="sSubSize"><span id="sSubSizeV">40</span></div>
+      <div class="vrow nbtn"><b>↕ Height</b><input type="range" min="1" max="50" step="1" id="sSubPos"><span id="sSubPosV">7%</span></div>
+      <div class="vrow nbtn"><b>⬛ Bg Opacity</b><input type="range" min="0" max="100" step="5" id="sSubBg"><span id="sSubBgV">25%</span></div>
+      <div class="tg">
+        <span><b>Text Color</b></span>
+        <span class="trk" id="sSubCol"><button type="button" data-sc="#ffffff">White</button><button type="button" data-sc="#ffd85e">Yellow</button></span>
+      </div>
+      <div class="tg">
+        <span><b>Strong Black Outline</b><small class="note" style="display:block">Recommended when background opacity is low</small></span>
+        <label class="sw"><input type="checkbox" id="sSubOutline"><i></i></label>
+      </div>
+    </div>
+
+    <!-- 2. Audio & dB Boost Section -->
+    <div class="card">
+      <h2 style="margin-top:0">SOUND AMPLIFICATION (+24 dB BOOST)</h2>
+      <div class="vrow"><b>🎬 Film Vol</b><button type="button" class="mt" id="sMFilm">🔊</button><input type="range" min="0" max="100" step="5" id="sVolFilm"><span id="sVolFilmV">100%</span></div>
+      <div class="vrow nbtn"><b>🚀 dB Boost</b><input type="range" min="0" max="24" step="0.5" id="sBoost"><span id="sBoostV" style="color:var(--gold)">+0 dB</span></div>
+      <div class="chips" id="sBoostChips" style="margin-bottom:8px">
+        <button type="button" class="chip" data-db="0">0 dB (1×)</button>
+        <button type="button" class="chip" data-db="6">+6 dB (2×)</button>
+        <button type="button" class="chip" data-db="12">+12 dB (4×)</button>
+        <button type="button" class="chip" data-db="18">+18 dB (8×)</button>
+        <button type="button" class="chip" data-db="24">+24 dB (16×)</button>
+      </div>
+      <div class="tg">
+        <span><b>Voice Clarity EQ</b><small class="note" style="display:block">Cuts heavy room rumble &amp; lifts dialogue</small></span>
+        <label class="sw"><input type="checkbox" id="sVoice"><i></i></label>
+      </div>
+      <div class="tg">
+        <span><b>Anti-Clipping Limiter</b><small class="note" style="display:block">Reduces harsh speaker distortion at high dB boost</small></span>
+        <label class="sw"><input type="checkbox" id="sLimiter"><i></i></label>
+      </div>
+
+      <h2 style="margin-top:16px">WAITING / PAUSE MUSIC &amp; FX</h2>
+      <div class="vrow"><b>🎵 Music</b><button type="button" class="mt" id="sMMusic">🔊</button><input type="range" min="0" max="150" step="5" id="sVolMusic"><span id="sVolMusicV">100%</span></div>
+      <div class="vrow"><b>✨ FX Sound</b><button type="button" class="mt" id="sMFx">🔊</button><input type="range" min="0" max="150" step="5" id="sVolFx"><span id="sVolFxV">100%</span></div>
+      <div class="tg" style="flex-direction:column;align-items:stretch;gap:8px"><div style="display:flex;align-items:center;justify-content:space-between"><span>Music on <b>Waiting</b></span><label class="sw"><input type="checkbox" data-mon="waiting"><i></i></label></div><span class="trk" style="flex-wrap:wrap" data-trk="waiting"><button type="button" data-t="abyss">Abyss 🌊</button><button type="button" data-t="horizon">Horizon ✨</button><button type="button" data-t="song">BIB Song</button><button type="button" data-t="theme">BIB Theme</button></span></div>
+      <div class="tg" style="flex-direction:column;align-items:stretch;gap:8px"><div style="display:flex;align-items:center;justify-content:space-between"><span>Music on <b>Pause</b></span><label class="sw"><input type="checkbox" data-mon="pause"><i></i></label></div><span class="trk" style="flex-wrap:wrap" data-trk="pause"><button type="button" data-t="theme">BIB Theme</button><button type="button" data-t="abyss">Abyss 🌊</button><button type="button" data-t="horizon">Horizon ✨</button><button type="button" data-t="song">BIB Song</button></span></div>
+      <div class="tg" style="flex-direction:column;align-items:stretch;gap:8px"><div style="display:flex;align-items:center;justify-content:space-between"><span>Music on <b>Outro</b></span><label class="sw"><input type="checkbox" data-mon="outro"><i></i></label></div><span class="trk" style="flex-wrap:wrap" data-trk="outro"><button type="button" data-t="horizon">Horizon ✨</button><button type="button" data-t="abyss">Abyss 🌊</button><button type="button" data-t="song">BIB Song</button><button type="button" data-t="theme">BIB Theme</button></span></div>
+    </div>
+
+    <!-- 3. Video File, Event Text & Behavior -->
+    <div class="card">
+      <h2 style="margin-top:0">VIDEO FILE &amp; PROJECTOR BEHAVIOR</h2>
+      <label class="fld">Video File (.mp4 / .webm / .mov in BIB-Cinema/)
+        <select class="in" id="sVidPick"></select>
+      </label>
+      <div class="row two" style="margin-top:10px">
+        <button type="button" class="btn" id="sRewind0">⏮ Reset Film to 0:00</button>
+        <button type="button" class="btn" id="sForceFs">⛶ Projector Fullscreen</button>
+      </div>
+      <div class="tg" style="margin-top:10px">
+        <span><b>Projector Video Fit</b></span>
+        <span class="trk" id="sFit"><button type="button" data-fit="contain">Fit (Contain)</button><button type="button" data-fit="cover">Fill (Cover)</button></span>
+      </div>
+      <div class="tg">
+        <span><b>Countdown before Film (sec)</b><small class="note" style="display:block">0 = skip countdown</small></span>
+        <input type="number" class="in" id="sCd" min="0" max="120" style="width:82px;text-align:center">
+      </div>
+      <div class="tg">
+        <span><b>"We're Back" on Resume</b><small class="note" style="display:block">Plays short reconnect animation before resuming</small></span>
+        <label class="sw"><input type="checkbox" id="sResAnim"><i></i></label>
+      </div>
+      <div class="tg">
+        <span><b>Rewind on Resume (sec)</b></span>
+        <input type="number" class="in" id="sResRw" min="0" max="20" style="width:82px;text-align:center">
+      </div>
+      <div class="tg">
+        <span><b>3D Alien during Pause</b></span>
+        <label class="sw"><input type="checkbox" id="sAlien3d"><i></i></label>
+      </div>
+      <div class="tg">
+        <span><b>Keep Credits Audio on Finish</b><small class="note" style="display:block">Outro music starts once film audio ends</small></span>
+        <label class="sw"><input type="checkbox" id="sKeepAud"><i></i></label>
+      </div>
+      <div class="tg">
+        <span><b>Auto Minimize &amp; Ending</b><small class="note" style="display:block">1:24:02 PiP top-right → 1:25:03 Full Outro + Music</small></span>
+        <label class="sw"><input type="checkbox" id="sAutoEnd"><i></i></label>
+      </div>
+      <div class="row two" style="margin-top:6px">
+        <label class="fld" style="margin:0">PiP Minimize (H:MM:SS)<input class="in" id="sPipAt" placeholder="1:24:02"></label>
+        <label class="fld" style="margin:0">Full End + Music (H:MM:SS)<input class="in" id="sEndAt" placeholder="1:25:03"></label>
+      </div>
+      <button type="button" class="btn" id="sSaveAutoEnd" style="width:100%;margin-top:8px">Save Auto-Ending Timestamps</button>
+      <div class="tg">
+        <span><b>Button Safety Hold (3.0s)</b><small class="note" style="display:block">Require holding main buttons 3 seconds to prevent accidental taps</small></span>
+        <label class="sw"><input type="checkbox" id="sHold"><i></i></label>
+      </div>
+    </div>
+
+    <!-- 4. Waiting Screen Title / Screening Info -->
+    <div class="card">
+      <h2 style="margin-top:0">SCREENING TEXT (WAITING / COUNTDOWN / OUTRO)</h2>
+      <label class="fld">Co-Host Badge<input class="in" id="sCollab" maxlength="32"></label>
+      <label class="fld">Subtitle / Kicker<input class="in" id="sPre" maxlength="60"></label>
+      <label class="fld">Title Line 1<input class="in" id="sT1" maxlength="40"></label>
+      <label class="fld">Title Line 2<input class="in" id="sT2" maxlength="40"></label>
+      <label class="fld">Date &amp; Time<input class="in" id="sWhen" maxlength="50"></label>
+      <label class="fld">Room / Venue<input class="in" id="sWhere" maxlength="50"></label>
+      <label class="fld">Header Badge<input class="in" id="sNo" maxlength="40"></label>
+      <button type="button" class="btn sig" id="sSaveMeta" style="width:100%;margin-top:10px">Apply Text to Projector</button>
+    </div>
+
+    <!-- 5. Live Pop-ups over the Film -->
+    <div class="card">
+      <h2 style="margin-top:0">LIVE POP-UPS OVER FILM</h2>
+      <div class="row two">
+        <button type="button" class="btn" data-pu="silence">🤫 Silence</button>
+        <button type="button" class="btn" data-pu="phones">📵 Phones down</button>
+        <button type="button" class="btn" data-pu="insta">📸 @bedinblack</button>
+        <button type="button" class="btn" id="sPuHide">✕ Hide Pop-up</button>
+      </div>
+    </div>
+
+    <!-- 6. Server Log + Close Button -->
+    <div class="card">
+      <h2 style="margin-top:0">SERVER LOG</h2>
+      <div class="log" id="sLog">—</div>
+    </div>
+
+    <button type="button" class="btn" id="closeSettingsBot" style="border-color:rgba(255,77,94,.5);color:#ff9aa4">✕ Close Settings</button>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let K = new URLSearchParams(location.search).get('k') || '';
+  try { if (K) localStorage.setItem('bib_cin_k', K); else K = localStorage.getItem('bib_cin_k') || ''; } catch (e) {}
+  if (location.search) try { history.replaceState(null, '', location.pathname); } catch (e) {}
+
+  let S = null;
+  let holdLockUntil = 0;
+
+  async function api(path, body) {
+    const url = path + (path.includes('?') ? '&' : '?') + 'k=' + encodeURIComponent(K);
+    const r = await fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    if (r.status === 403) {
+      $('gate').style.display = 'block';
+      $('app').style.display = 'none';
+      $('openSettings').style.display = 'none';
+      throw new Error('auth');
+    }
+    return r.json();
+  }
+
+  $('codeOk').onclick = () => {
+    K = $('code').value.replace(/\D/g, '');
+    $('codeErr').textContent = 'Checking…';
+    fetchFullState().then(() => {
+      try { localStorage.setItem('bib_cin_k', K); } catch (e) {}
+      $('gate').style.display = 'none'; $('app').style.display = 'block'; $('openSettings').style.display = '';
+      connectSSE();
+    }).catch(() => { $('codeErr').textContent = 'Wrong 6-digit PIN.'; });
+  };
+  $('code').addEventListener('keydown', e => { if (e.key === 'Enter') $('codeOk').click(); });
+
+  const fmt = ms => {
+    if (!ms || ms < 0) return '0:00';
+    const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sc = s % 60;
+    return h ? `${h}:${String(m).padStart(2, '0')}:${String(sc).padStart(2, '0')}` : `${m}:${String(sc).padStart(2, '0')}`;
+  };
+
+  function postAction(a, extra) {
+    return api('/api/action', Object.assign({ a }, extra || {})).then(() => fetchFullState()).catch(() => {});
+  }
+  function postSettings(patch) {
+    holdLockUntil = Date.now() + 900;
+    return api('/api/settings', patch).catch(() => {});
+  }
+
+  const isFilmStarted = () => !!(S && (S.started_once || (S.screen && (S.screen.cursor_ms || 0) >= 1500) || ['film', 'pause', 'back', 'outro_pip', 'outro'].includes(S.mode)));
+  let holdingNow = false;
+  function triggerAction(act) {
+    if (act === 'start_or_resume' && isFilmStarted()) {
+      $('confirmModal').classList.add('open');
+      return;
+    }
+    postAction(act);
+  }
+  $('confirmCancel').onclick = () => $('confirmModal').classList.remove('open');
+  $('confirmRestartOk').onclick = () => {
+    $('confirmModal').classList.remove('open');
+    postAction('restart_countdown');
+  };
+
+  // Primary Action Buttons (3.0s fail-safe hold when cfg.hold_confirm is ON; single tap if turned OFF)
+  const HOLD_MS = 3000;
+  document.querySelectorAll('.act[data-a]').forEach(btn => {
+    let tm = 0, iv = 0, startAt = 0;
+    const stopTimers = () => {
+      if (tm) { clearTimeout(tm); tm = 0; }
+      if (iv) { clearInterval(iv); iv = 0; }
+      holdingNow = false;
+      btn.classList.remove('ing');
+    };
+    const fire = () => {
+      try { navigator.vibrate && navigator.vibrate(35); } catch (e) {}
+      triggerAction(btn.dataset.a);
+    };
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+    btn.addEventListener('pointerdown', e => {
+      if (S && S.cfg && S.cfg.hold_confirm) {
+        e.preventDefault();
+        stopTimers();
+        holdingNow = true;
+        startAt = Date.now();
+        btn.classList.add('ing');
+        const upd = () => {
+          const left = Math.max(0, (HOLD_MS - (Date.now() - startAt)) / 1000);
+          $('holdHint').textContent = `⏳ Keep holding (${left.toFixed(1)}s left)…`;
+          $('holdHint').style.color = '#ffd36b';
+        };
+        upd();
+        iv = setInterval(upd, 100);
+        tm = setTimeout(() => {
+          stopTimers();
+          $('holdHint').textContent = '✓ Triggered!';
+          $('holdHint').style.color = '#7fe3c2';
+          fire();
+        }, HOLD_MS);
+      }
+    });
+    const cancel = () => {
+      if (!tm) return;
+      stopTimers();
+      $('holdHint').textContent = '⚠ Released early — hold 3.0s to trigger safely.';
+      $('holdHint').style.color = '#ff9aa4';
+    };
+    btn.addEventListener('pointerup', cancel);
+    btn.addEventListener('pointerleave', cancel);
+    btn.addEventListener('pointercancel', cancel);
+    btn.addEventListener('click', () => {
+      if (!(S && S.cfg && S.cfg.hold_confirm)) fire();
+    });
+  });
+
+  // Scrubber & Seek
+  let pickMs = null, dragging = false;
+  const atX = clientX => {
+    const dur = (S && S.screen && S.screen.duration_ms) || 0;
+    if (!dur) return null;
+    const r = $('fBar').getBoundingClientRect();
+    const f = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+    $('fPick').style.left = (f * 100) + '%';
+    $('fPick').style.display = 'block';
+    const ms = Math.round(f * dur);
+    $('seekLbl').textContent = 'Go to ' + fmt(ms) + '?';
+    $('seekBox').classList.add('show');
+    return ms;
+  };
+  $('fBar').addEventListener('pointerdown', e => { $('fBar').setPointerCapture(e.pointerId); dragging = true; pickMs = atX(e.clientX); });
+  $('fBar').addEventListener('pointermove', e => { if (dragging) pickMs = atX(e.clientX); });
+  $('fBar').addEventListener('pointerup', () => { dragging = false; });
+  $('seekOk').onclick = () => { if (pickMs !== null) postAction('seek', { ms: pickMs }); $('seekBox').classList.remove('show'); $('fPick').style.display = 'none'; pickMs = null; };
+  $('seekNo').onclick = () => { $('seekBox').classList.remove('show'); $('fPick').style.display = 'none'; pickMs = null; };
+
+  document.querySelectorAll('[data-off]').forEach(b => b.onclick = () => postAction('offset', { ms: +b.dataset.off }));
+  $('fTog').onclick = () => postAction('toggle_play');
+  $('btnFullscreen').onclick = () => postAction('fullscreen');
+  $('sForceFs').onclick = () => postAction('fullscreen');
+  $('sRewind0').onclick = () => postAction('rewind');
+
+  // Settings Open / Close
+  const openSet = () => { $('setModal').classList.add('open'); fetchFullState(); };
+  const closeSet = () => $('setModal').classList.remove('open');
+  $('openSettings').onclick = openSet;
+  $('openSettings2').onclick = openSet;
+  $('closeSettings').onclick = closeSet;
+  $('closeSettingsBot').onclick = closeSet;
+
+  // Bind Audio Sliders & Mute & Boost
+  const setDbUI = db => {
+    const txt = `+${(+db || 0).toFixed(db % 1 ? 1 : 0)} dB`;
+    $('qBoost').value = db; $('sBoost').value = db;
+    $('qBoostV').textContent = txt; $('sBoostV').textContent = txt;
+    $('dbBadge').textContent = txt;
+    document.querySelectorAll('[data-db]').forEach(c => c.classList.toggle('cur', +c.dataset.db === +db));
+  };
+  [$('qBoost'), $('sBoost')].forEach(el => {
+    el.addEventListener('input', () => { holdLockUntil = Date.now() + 3000; setDbUI(el.value); });
+    el.addEventListener('change', () => postSettings({ boost_db: +el.value }));
+  });
+  document.querySelectorAll('[data-db]').forEach(c => c.onclick = () => { const db = +c.dataset.db; setDbUI(db); postSettings({ boost_db: db }); });
+
+  [$('qVolFilm'), $('sVolFilm')].forEach(el => {
+    el.addEventListener('input', () => { holdLockUntil = Date.now() + 3000; $('qVolFilm').value = $('sVolFilm').value = el.value; $('qVolFilmV').textContent = $('sVolFilmV').textContent = el.value + '%'; });
+    el.addEventListener('change', () => postSettings({ vol_film: +el.value }));
+  });
+  [$('mFilm'), $('sMFilm')].forEach(b => b.onclick = () => {
+    const cur = !(S && S.cfg && S.cfg.mute_film);
+    if (S && S.cfg) S.cfg.mute_film = cur;
+    renderState();
+    postSettings({ mute_film: cur });
+  });
+
+  $('sVolMusic').addEventListener('input', () => { holdLockUntil = Date.now() + 3000; $('sVolMusicV').textContent = $('sVolMusic').value + '%'; });
+  $('sVolMusic').addEventListener('change', () => postSettings({ vol_music: +$('sVolMusic').value }));
+  $('sMMusic').onclick = () => { const m = !(S && S.cfg && S.cfg.mute_music); if (S && S.cfg) S.cfg.mute_music = m; renderState(); postSettings({ mute_music: m }); };
+
+  $('sVolFx').addEventListener('input', () => { holdLockUntil = Date.now() + 3000; $('sVolFxV').textContent = $('sVolFx').value + '%'; });
+  $('sVolFx').addEventListener('change', () => postSettings({ vol_fx: +$('sVolFx').value }));
+  $('sMFx').onclick = () => { const m = !(S && S.cfg && S.cfg.mute_fx); if (S && S.cfg) S.cfg.mute_fx = m; renderState(); postSettings({ mute_fx: m }); };
+
+  $('sVoice').onchange = () => postSettings({ voice_boost: $('sVoice').checked });
+  $('sLimiter').onchange = () => postSettings({ limiter_on: $('sLimiter').checked });
+
+  document.querySelectorAll('[data-mon]').forEach(cb => cb.onchange = () => {
+    const on = Object.assign({}, (S && S.cfg && S.cfg.music_on) || {});
+    on[cb.dataset.mon] = cb.checked;
+    postSettings({ music_on: on });
+  });
+  document.querySelectorAll('[data-trk]').forEach(row => row.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-t]');
+    if (!b) return;
+    const grp = row.dataset.trk;
+    const tk = Object.assign({}, (S && S.cfg && S.cfg.music_track) || {});
+    tk[grp] = b.dataset.t;
+    if (S && S.cfg) S.cfg.music_track = tk;
+    renderState();
+    postSettings({ music_track: tk });
+  }));
+
+  // Subtitle Settings Bindings
+  $('sSubOn').onchange = () => postSettings({ sub_on: $('sSubOn').checked });
+  $('sSubPick').onchange = () => postSettings({ sub_file: $('sSubPick').value });
+  $('sSubReload').onclick = () => postSettings({ sub_reload: true });
+  $('sSubDemo').onclick = () => postSettings({ sub_demo: true });
+  $('sSubOutline').onchange = () => postSettings({ sub_outline: $('sSubOutline').checked });
+
+  $('sSubSize').addEventListener('input', () => { holdLockUntil = Date.now() + 3000; $('sSubSizeV').textContent = $('sSubSize').value; });
+  $('sSubSize').addEventListener('change', () => postSettings({ sub_size: +$('sSubSize').value }));
+  $('sSubPos').addEventListener('input', () => { holdLockUntil = Date.now() + 3000; $('sSubPosV').textContent = $('sSubPos').value + '%'; });
+  $('sSubPos').addEventListener('change', () => postSettings({ sub_pos: +$('sSubPos').value }));
+  $('sSubBg').addEventListener('input', () => { holdLockUntil = Date.now() + 3000; $('sSubBgV').textContent = $('sSubBg').value + '%'; });
+  $('sSubBg').addEventListener('change', () => postSettings({ sub_bg: +$('sSubBg').value / 100 }));
+
+  document.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => postSettings({ sub_color: b.dataset.sc }));
+  document.querySelectorAll('[data-soff]').forEach(b => b.onclick = () => {
+    const next = Math.max(-120000, Math.min(120000, (+(S && S.cfg && S.cfg.sub_offset) || 0) + +b.dataset.soff));
+    if (S && S.cfg) S.cfg.sub_offset = next;
+    renderState();
+    postSettings({ sub_offset: next });
+  });
+  $('sSyncReset').onclick = () => { if (S && S.cfg) S.cfg.sub_offset = 0; renderState(); postSettings({ sub_offset: 0 }); };
+
+  // Video & Behavior Bindings
+  $('sVidPick').onchange = () => postSettings({ video_file: $('sVidPick').value });
+  document.querySelectorAll('[data-fit]').forEach(b => b.onclick = () => postSettings({ video_fit: b.dataset.fit }));
+  $('sCd').onchange = () => postSettings({ countdown_seconds: +$('sCd').value || 0 });
+  $('sResAnim').onchange = () => postSettings({ resume_anim: $('sResAnim').checked });
+  $('sResRw').onchange = () => postSettings({ resume_rewind_s: +$('sResRw').value || 0 });
+  $('sAlien3d').onchange = () => postSettings({ alien3d: $('sAlien3d').checked });
+  $('sKeepAud').onchange = () => postSettings({ outro_keep_film_audio: $('sKeepAud').checked });
+  $('sAutoEnd').onchange = () => postSettings({ auto_end_on: $('sAutoEnd').checked });
+  $('sSaveAutoEnd').onclick = () => postSettings({ pip_start_sec: $('sPipAt').value, full_end_sec: $('sEndAt').value });
+  $('sHold').onchange = () => postSettings({ hold_confirm: $('sHold').checked });
+
+  $('sSaveMeta').onclick = () => postSettings({
+    film_collab: $('sCollab').value,
+    film_pre: $('sPre').value,
+    film_title_1: $('sT1').value,
+    film_title_2: $('sT2').value,
+    film_when: $('sWhen').value,
+    film_where: $('sWhere').value,
+    screening_no: $('sNo').value
+  });
+
+  // Pop-ups
+  const PRESETS = {
+    silence: { kicker: '[ COURTESY BRIEFING ]', title: 'SILENCE PLEASE, AGENTS', sub: 'Keep voices low so everyone enjoys the French audio.', icon: 'mute', anim: 'slide', accent: 'amber', dur: 10 },
+    phones: { kicker: '[ SECURITY ALERT ]', title: 'PHONES ON SILENT', sub: 'Turn brightness down — screen light distracts the room.', icon: 'phone', anim: 'glitch', accent: 'red', dur: 10 },
+    insta: { kicker: '[ BED IN BLACK ]', title: '@BEDINBLACK', sub: 'Tag your stories after the movie — more events coming soon!', icon: 'cam', anim: 'pop', accent: 'mint', dur: 10 }
+  };
+  document.querySelectorAll('[data-pu]').forEach(b => b.onclick = () => {
+    const p = Object.assign({ size: (S && S.cfg && S.cfg.popup_size) || 0.85 }, PRESETS[b.dataset.pu]);
+    api('/api/popup', { show: p });
+  });
+  $('sPuHide').onclick = () => api('/api/popup', { show: null });
+
+  // Render UI
+  const MODE_LBL = { waiting: 'WAITING SCREEN', countdown: 'COUNTDOWN', film: 'FILM PLAYING', pause: 'PAUSED · SIGNAL LOST', back: "WE'RE BACK…", outro_pip: 'ENDING #1 · FILM TOP-RIGHT', outro: 'FINISHED · FULL ENDING #2' };
+  function renderState() {
+    if (!S || !S.cfg) return;
+    const c = S.cfg, sc = S.screen || {}, sb = S.subs || {};
+    $('hdStat').classList.toggle('on', !!sc.online);
+    $('projStat').textContent = sc.online ? (sc.fullscreen ? 'PROJECTOR · FULLSCREEN' : 'PROJECTOR ONLINE') : 'PROJECTOR NOT OPEN';
+
+    $('stMode').textContent = MODE_LBL[S.mode] || S.mode.toUpperCase();
+    $('stFilm').textContent = `${fmt(sc.cursor_ms)} / ${fmt(sc.duration_ms)}`;
+    document.querySelectorAll('.act[data-a]').forEach(b => {
+      const m = b.dataset.a;
+      b.classList.toggle('cur', m === S.mode || (m === 'start_or_resume' && S.mode === 'film'));
+    });
+
+    const started = isFilmStarted();
+    $('btnResumeMain').classList.toggle('warn', started);
+    $('btnResumeMain').firstChild.textContent = started ? '↻ RESTART FROM COUNTDOWN' : '▶ START FILM';
+    $('resumeHint').textContent = started
+      ? 'Film already started — hold 3s → asks confirmation to restart from countdown'
+      : `Starts ${c.countdown_seconds || 0}s countdown → plays French film + English subs`;
+    if (!holdingNow) {
+      $('holdHint').style.color = '';
+      $('holdHint').textContent = c.hold_confirm
+        ? 'Safety Hold (3.0s) active: hold any main button for 3 seconds to trigger.'
+        : 'Safety Hold OFF: single tap triggers buttons immediately.';
+    }
+
+    $('fCur').textContent = fmt(sc.cursor_ms);
+    $('fDur').textContent = '/ ' + fmt(sc.duration_ms);
+    const pct = sc.duration_ms > 0 ? Math.min(100, (sc.cursor_ms / sc.duration_ms) * 100) : 0;
+    $('fFill').style.width = $('fKnob').style.left = pct + '%';
+    $('fPlayState').textContent = sc.playing ? '▶ PLAYING' : sc.ended ? '■ ENDED' : '❚❚ PAUSED';
+    $('fLeft').textContent = sc.duration_ms > 0 ? '−' + fmt(Math.max(0, sc.duration_ms - sc.cursor_ms)) : '';
+    $('fTog').textContent = sc.playing ? '❚❚' : '▶';
+
+    const offTxt = ((+c.sub_offset || 0) >= 0 ? '+' : '') + ((+c.sub_offset || 0) / 1000).toFixed(1) + 's';
+    $('qSyncVal').textContent = offTxt;
+    $('sSyncCur').textContent = offTxt;
+    $('subNow').innerHTML = sb.now || '';
+    $('qSubMeta').textContent = sb.rel ? `${sb.rel} (${sb.count} lines)` : (sb.err || 'No .srt loaded');
+
+    if (Date.now() > holdLockUntil) {
+      $('qVolFilm').value = $('sVolFilm').value = c.vol_film ?? 100;
+      $('qVolFilmV').textContent = $('sVolFilmV').textContent = (c.vol_film ?? 100) + '%';
+      setDbUI(c.boost_db || 0);
+      $('sVolMusic').value = c.vol_music ?? 100; $('sVolMusicV').textContent = (c.vol_music ?? 100) + '%';
+      $('sVolFx').value = c.vol_fx ?? 100; $('sVolFxV').textContent = (c.vol_fx ?? 100) + '%';
+      $('sSubSize').value = c.sub_size ?? 56; $('sSubSizeV').textContent = c.sub_size ?? 56;
+      $('sSubPos').value = c.sub_pos ?? 7; $('sSubPosV').textContent = (c.sub_pos ?? 7) + '%';
+      const bgPct = Math.round((c.sub_bg ?? 0.45) * 100);
+      $('sSubBg').value = bgPct; $('sSubBgV').textContent = bgPct + '%';
+    }
+
+    [$('mFilm'), $('sMFilm')].forEach(b => { b.classList.toggle('on', !!c.mute_film); b.textContent = c.mute_film ? '🔇' : '🔊'; });
+    $('sMMusic').classList.toggle('on', !!c.mute_music); $('sMMusic').textContent = c.mute_music ? '🔇' : '🔊';
+    $('sMFx').classList.toggle('on', !!c.mute_fx); $('sMFx').textContent = c.mute_fx ? '🔇' : '🔊';
+
+    $('sSubOn').checked = !!c.sub_on;
+    $('sSubFile').textContent = sb.rel ? `${sb.rel} · ${sb.count} lines` : (sb.err || 'Drop subtitles.srt in folder');
+    $('sSubOutline').checked = c.sub_outline !== false;
+    document.querySelectorAll('[data-sc]').forEach(b => b.classList.toggle('cur', b.dataset.sc === (c.sub_color || '#ffffff')));
+    $('sVoice').checked = !!c.voice_boost;
+    $('sLimiter').checked = c.limiter_on !== false;
+
+    document.querySelectorAll('[data-mon]').forEach(cb => cb.checked = !!(c.music_on && c.music_on[cb.dataset.mon]));
+    document.querySelectorAll('[data-trk]').forEach(row => {
+      const want = (c.music_track && c.music_track[row.dataset.trk]) || 'abyss';
+      if (Array.isArray(S.music_options) && S.music_options.length) {
+        const key = S.music_options.map(o => o.id).join('|');
+        if (row.dataset.optKey !== key) {
+          row.dataset.optKey = key;
+          row.innerHTML = S.music_options.map(o => `<button type="button" data-t="${o.id}">${o.label}</button>`).join('');
+        }
+      }
+      row.querySelectorAll('button').forEach(b => b.classList.toggle('cur', b.dataset.t === want));
+    });
+
+    if (S.files) {
+      const vp = $('sVidPick'), sp = $('sSubPick');
+      const curV = (S.video && S.video.rel) || '', curS = (S.subs && S.subs.rel) || '';
+      vp.innerHTML = S.files.videos.length ? S.files.videos.map(f => `<option value="${f.rel}">${f.rel} (${(f.size / 1048576).toFixed(0)} MB)</option>`).join('') : '<option value="">(no video found)</option>';
+      vp.value = curV;
+      sp.innerHTML = S.files.subs.length ? S.files.subs.map(f => `<option value="${f.rel}">${f.rel}</option>`).join('') : '<option value="">(no .srt/.vtt found)</option>';
+      sp.value = curS;
+    }
+
+    document.querySelectorAll('[data-fit]').forEach(b => b.classList.toggle('cur', b.dataset.fit === (c.video_fit || 'contain')));
+    if (document.activeElement.tagName !== 'INPUT') {
+      $('sCd').value = c.countdown_seconds ?? 10;
+      $('sResRw').value = c.resume_rewind_s ?? 2;
+      $('sPipAt').value = fmt(((+c.pip_start_sec || 0) * 1000));
+      $('sEndAt').value = fmt(((+c.full_end_sec || 0) * 1000));
+      $('sCollab').value = c.film_collab || '';
+      $('sPre').value = c.film_pre || '';
+      $('sT1').value = c.film_title_1 || '';
+      $('sT2').value = c.film_title_2 || '';
+      $('sWhen').value = c.film_when || '';
+      $('sWhere').value = c.film_where || '';
+      $('sNo').value = c.screening_no || '';
+    }
+    $('sResAnim').checked = c.resume_anim !== false;
+    $('sAlien3d').checked = !!c.alien3d;
+    $('sKeepAud').checked = !!c.outro_keep_film_audio;
+    $('sAutoEnd').checked = c.auto_end_on !== false;
+    $('sHold').checked = !!c.hold_confirm;
+    $('sLog').textContent = (S.log || []).join('\n') || 'Ready.';
+  }
+
+  async function fetchFullState() {
+    S = await api('/api/state');
+    renderState();
+  }
+
+  let sse = null;
+  function connectSSE() {
+    if (sse) try { sse.close(); } catch (e) {}
+    try {
+      sse = new EventSource('/api/events?k=' + encodeURIComponent(K));
+      sse.onmessage = e => {
+        try {
+          const next = JSON.parse(e.data);
+          if (S && S.files) next.files = S.files;
+          S = next;
+          renderState();
+        } catch (err) {}
+      };
+      sse.onerror = () => { try { sse.close(); } catch (e) {} setTimeout(connectSSE, 2000); };
+    } catch (e) {}
+  }
+
+  fetchFullState().then(connectSSE).catch(() => {});
+  setInterval(() => { api('/api/state').then(d => { S = d; renderState(); }).catch(() => {}); }, 1000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIB × BDS · Ending Scene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Michroma&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sig:#7fe3c2;--cyan:#5fc4ff;--bds:#1f74cc;--gold:#ffd36b;--red:#ff4d5e;
+  --disp:'Michroma','Bahnschrift','Eurostile',Arial,sans-serif;
+  --cond:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif;
+  --mono:'JetBrains Mono',Consolas,monospace;
+  --body:'Manrope','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#030c18;overflow:hidden;color:#f4f5f7;font-family:var(--body)}
+#stage{
+  position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;
+  background:
+    radial-gradient(1250px 760px at 30% 24%,rgba(31,116,204,.34),transparent 65%),
+    radial-gradient(960px 620px at 78% 72%,rgba(56,214,196,.20),transparent 64%),
+    linear-gradient(175deg,#0d3864 0%,#082545 48%,#05162b 80%,#020914 100%);
+}
+.grid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(159,211,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(159,211,255,.11) 1px,transparent 1px);background-size:80px 80px;opacity:.26;mask-image:radial-gradient(closest-side,#000 45%,transparent 100%);animation:drift 34s linear infinite;z-index:1}
+@keyframes drift{to{transform:translate(80px,80px)}}
+.uw-rays{position:absolute;inset:-100px -180px 300px;background:repeating-linear-gradient(108deg,transparent 0 110px,rgba(159,211,255,.055) 110px 190px,transparent 190px 330px);filter:blur(9px);animation:rays 14s ease-in-out infinite alternate;z-index:1}
+@keyframes rays{0%{transform:skewX(-9deg) translateX(-35px);opacity:.6}100%{transform:skewX(6deg) translateX(45px);opacity:1}}
+
+.bds-bub{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.bds-bub i{position:absolute;bottom:-36px;border-radius:50%;border:1px solid rgba(190,230,255,.65);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.52),rgba(120,190,255,.08) 65%);animation:bdsRise linear infinite}
+@keyframes bdsRise{0%{transform:translateY(0) scale(.72);opacity:0}16%{opacity:.82}55%{transform:translateY(-540px) translateX(14px) scale(1)}100%{transform:translateY(-1120px) translateX(-12px) scale(1.14);opacity:0}}
+
+/* Animated BDS Ocean Floor */
+.bds-floor{position:absolute;left:0;right:0;bottom:98px;height:215px;z-index:2;pointer-events:none}
+.bds-floor svg{width:100%;height:100%;display:block}
+.bf-weed path{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5.4s ease-in-out infinite}
+.bf-weed path:nth-child(2n){animation-duration:7s;animation-delay:-2s}
+@keyframes sway{50%{transform:rotate(4deg)}}
+.bf-fish{animation:swimL 21s linear infinite}.bf-fish.f2{animation:swimR 28s linear infinite;animation-delay:-11s}
+@keyframes swimL{0%{transform:translateX(2040px)}100%{transform:translateX(-120px)}}
+@keyframes swimR{0%{transform:translateX(-120px)}100%{transform:translateX(2040px)}}
+.bf-lid{transform-box:view-box;transform-origin:430px 196px;animation:bfLid 7s ease-in-out infinite}
+@keyframes bfLid{0%,24%{transform:rotate(0)}34%{transform:rotate(-88deg)}38%,72%{transform:rotate(-78deg)}82%,100%{transform:rotate(0)}}
+.bf-glow,.bf-rays{opacity:0;animation:bfGlow 7s ease-in-out infinite}
+@keyframes bfGlow{0%,28%{opacity:0}38%,70%{opacity:.85}80%,100%{opacity:0}}
+
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px);pointer-events:none;z-index:18}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.62) 100%);pointer-events:none;z-index:17}
+
+/* HUD Top Header with Dual Side-by-Side Logos */
+.corner{position:absolute;width:68px;height:68px;border:3px solid rgba(159,211,255,.8);z-index:12}
+.c1{left:54px;top:48px;border-right:0;border-bottom:0}.c2{right:54px;top:48px;border-left:0;border-bottom:0}
+.c3{left:54px;bottom:48px;border-right:0;border-top:0}.c4{right:54px;bottom:48px;border-left:0;border-top:0}
+
+.top{position:absolute;left:118px;right:118px;top:64px;display:flex;justify-content:space-between;align-items:center;z-index:12}
+.brand-pair{display:inline-flex;align-items:center;gap:14px;font:700 20px var(--mono);letter-spacing:.34em;color:#eef4fb}
+.brand-pair img{width:40px;height:40px;border-radius:50%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(95,196,255,.45))}
+.brand-pair .x{color:var(--gold);font-size:22px}
+.rec{display:inline-flex;align-items:center;gap:12px;font:700 20px var(--mono);letter-spacing:.36em;color:#dbeaff}
+.rec i{width:13px;height:13px;border-radius:50%;background:var(--sig);box-shadow:0 0 14px var(--sig);animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.top2{position:absolute;left:118px;right:118px;top:116px;padding-top:11px;border-top:1px solid rgba(159,211,255,.32);display:flex;justify-content:space-between;font:400 17px var(--mono);letter-spacing:.34em;color:#9fc2e6;z-index:12}
+
+/* Reserved Top-Right PiP Theater Dock matching screen.html (video renders at 1130, 196, 660x371) */
+.pip-dock{
+  position:absolute;left:1118px;top:156px;width:684px;height:423px;z-index:6;
+  border-radius:22px;padding:8px 12px 12px;
+  background:linear-gradient(180deg,rgba(10,36,66,.92),rgba(4,16,32,.88));
+  border:2px solid rgba(95,196,255,.65);
+  box-shadow:0 28px 80px rgba(0,0,0,.72),0 0 50px rgba(56,214,196,.22);
+}
+.pip-head{display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 6px;font:700 13px var(--mono);letter-spacing:.22em;color:#bde3ff}
+.pip-live{display:inline-flex;align-items:center;gap:8px;color:var(--sig)}
+.pip-live i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:blink 1.1s steps(2) infinite}
+.pip-hole{margin-top:2px;width:660px;height:371px;border-radius:16px;background:rgba(2,7,14,.85);border:1px dashed rgba(95,196,255,.35);display:grid;place-items:center;font:700 14px var(--mono);letter-spacing:.26em;color:rgba(159,211,255,.45)}
+
+/* Bottom-Right: Side-by-Side BIB x BDS Porthole Crest + QR Code */
+.br-panel{
+  position:absolute;left:1118px;top:602px;width:684px;height:276px;z-index:6;
+  border-radius:24px;padding:22px 26px;
+  background:linear-gradient(145deg,rgba(8,32,58,.90),rgba(4,14,28,.92));
+  border:1px solid rgba(95,196,255,.45);
+  box-shadow:0 24px 60px rgba(0,0,0,.6);
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+}
+.crest{display:flex;flex-direction:column;align-items:center;gap:14px;flex:1}
+.crest-row{display:flex;align-items:center;gap:16px}
+.porthole{
+  position:relative;width:128px;height:128px;border-radius:50%;padding:5px;display:grid;place-items:center;
+  background:conic-gradient(from 0deg,var(--gold),var(--sig),var(--cyan),var(--gold));
+  box-shadow:0 0 28px rgba(127,227,194,.28);
+}
+.porthole.bds{background:conic-gradient(from 180deg,#1f74cc,#5fc4ff,#ffd36b,#1f74cc);box-shadow:0 0 30px rgba(95,196,255,.38)}
+.porthole-in{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#0e3257,#040d1a 78%);display:grid;place-items:center;padding:12px}
+.porthole-in img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.crest-x{font:700 32px var(--mono);color:var(--gold);text-shadow:0 0 18px rgba(255,211,107,.7)}
+.crest-cap{font:700 13px var(--mono);letter-spacing:.24em;color:#bce2ff;text-align:center}
+
+.qr-card{display:flex;flex-direction:column;align-items:center;text-align:center;flex-shrink:0}
+.qr{width:162px;height:162px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 0 0 5px rgba(95,196,255,.28)}
+.qr svg{width:100%;height:100%;display:block}
+.qr-card b{margin-top:10px;font:400 22px var(--disp);color:#fff}
+.qr-card small{margin-top:3px;font:700 11.5px var(--mono);letter-spacing:.18em;color:var(--sig)}
+
+/* Left Column Wrap-Up Cards */
+.left-col{position:absolute;left:118px;top:164px;width:955px;height:714px;z-index:6}
+.card-slide{
+  position:absolute;inset:0;padding:40px 44px;border-radius:28px;
+  background:linear-gradient(155deg,rgba(10,36,66,.84),rgba(5,16,32,.90));
+  border:1px solid rgba(95,196,255,.40);backdrop-filter:blur(10px);
+  box-shadow:0 28px 70px rgba(0,0,0,.55);
+  display:flex;flex-direction:column;justify-content:space-between;
+  opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease;
+}
+.card-slide.on{opacity:1;transform:none}
+.kick{font:700 20px var(--mono);letter-spacing:.34em;color:var(--sig)}
+.card-slide h1{font:400 112px/.95 var(--cond);letter-spacing:.01em;margin-top:14px;color:#fff}
+.card-slide h1 .g{color:var(--gold)}.card-slide h1 .c{color:var(--cyan)}
+.lead{margin-top:18px;font:600 27px/1.44 var(--body);color:#dce9f7;max-width:860px}
+.lead b{color:var(--gold)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.bdg{padding:18px 18px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid rgba(159,211,255,.28)}
+.bdg span{display:block;font:700 13px var(--mono);letter-spacing:.22em;color:var(--cyan);margin-bottom:6px}
+.bdg b{display:block;font:800 22px var(--body);color:#fff}
+.feat-list{display:grid;gap:14px;margin-top:14px}
+.feat-row{display:flex;align-items:center;gap:18px;padding:15px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(127,227,194,.3)}
+.feat-row i{flex:0 0 42px;height:42px;border-radius:10px;border:2px solid var(--sig);display:grid;place-items:center;font:700 18px var(--mono);font-style:normal;color:var(--sig)}
+.feat-row b{display:block;font:700 22px var(--body);color:#fff}
+.feat-row small{display:block;font:500 17px var(--body);color:#a7c4e2}
+
+.ticker{position:absolute;left:0;right:0;bottom:48px;height:50px;overflow:hidden;border-top:1px solid rgba(159,211,255,.24);border-bottom:1px solid rgba(159,211,255,.24);background:rgba(3,12,24,.78);z-index:12}
+.ticker div{position:absolute;white-space:nowrap;top:11px;font:700 21px var(--mono);letter-spacing:.36em;color:#dbeaff;animation:tick 42s linear infinite}
+.ticker b{color:var(--gold);margin:0 28px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid"></div>
+  <div class="uw-rays"></div>
+  <div class="bds-bub" id="bubs"></div>
+
+  <!-- Animated BDS Sea Floor -->
+  <div class="bds-floor" aria-hidden="true">
+    <svg viewBox="0 0 1920 215" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sand1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#194e7a" stop-opacity=".75"/><stop offset="1" stop-color="#05182e" stop-opacity=".95"/></linearGradient>
+        <radialGradient id="cGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2b0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd45a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cRays" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff2b0" stop-opacity=".5"/><stop offset="1" stop-color="#fff2b0" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g transform="translate(0,48)"><g class="bf-fish">
+        <path d="M0 0q16-13 34 0q-18 13-34 0zM34 0l12-8v16z" fill="#ffb15a"/><circle cx="10" cy="-2" r="2" fill="#07182a"/>
+      </g></g>
+      <g transform="translate(0,95)"><g class="bf-fish f2"><g transform="scale(-1,1)">
+        <path d="M0 0q14-11 30 0q-16 11-30 0zM30 0l11-7v14z" fill="#7fe3c2"/><circle cx="8" cy="-1.8" r="1.8" fill="#07182a"/>
+      </g></g></g>
+      <path d="M0 215V138Q260 108 540 132T1120 124T1620 136L1920 116V215Z" fill="url(#sand1)"/>
+      <path d="M0 215V166Q320 144 690 162T1420 154L1920 160V215Z" fill="#041528" opacity=".9"/>
+      <g class="bf-weed">
+        <path d="M90 176q-12-46 8-80q10 34 20 16q10 34 2 64z" fill="#e0704f" opacity=".82"/>
+        <path d="M148 182q-7-30 9-50q6 20 14 10q8 20 0 40z" fill="#ff9f5a" opacity=".78"/>
+        <path d="M960 166q-9-38 8-64q8 26 16 14q8 26 0 50z" fill="#3fae8a" opacity=".82"/>
+        <path d="M1790 174q-12-48 10-84q10 36 22 18q10 36-2 66z" fill="#a24fc0" opacity=".78"/>
+        <path d="M1845 182q-7-28 9-48q6 18 14 10q6 18 0 38z" fill="#d36fe0" opacity=".78"/>
+      </g>
+      <path d="M380 170l8-18 8 18-17-10 18 0z" fill="#ff8a5a"/>
+      <g transform="translate(260,-32) scale(.86)">
+        <path class="bf-rays" d="M470 196L390 48H610L530 196Z" fill="url(#cRays)"/>
+        <ellipse class="bf-glow" cx="500" cy="190" rx="85" ry="42" fill="url(#cGlow)"/>
+        <path d="M430 196H570V236Q570 242 564 242H436Q430 242 430 236Z" fill="#c98a2b" stroke="#7a4a0e" stroke-width="4"/>
+        <g class="bf-lid"><path d="M430 196V176Q430 148 500 148Q570 148 570 176V196Z" fill="#a8701c" stroke="#6b3f0a" stroke-width="4"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+  <div class="top">
+    <div class="brand-pair">
+      <img src="/assets/bib-logo.png" alt="BIB">
+      <span>BED IN BLACK</span>
+      <span class="x">×</span>
+      <span>BUREAU DES SPORTS</span>
+      <img src="/assets/bds-logo.svg" alt="BDS">
+    </div>
+    <span class="rec"><i></i><span id="cfgTop">WES WARM-UP · MOVIE NIGHT</span></span>
+  </div>
+  <div class="top2">
+    <span id="cfgCollabLine">SHARED EVENT // BDE × BDS · ENDING SCREEN #1</span>
+    <span>FINAL CREDITS PIP · EURECOM 26/27</span>
+  </div>
+
+  <!-- Left Wrap-Up Cards -->
+  <div class="left-col">
+    <div class="card-slide on" id="c1">
+      <div>
+        <div class="kick">[ <span id="cCollab">BDE × BDS</span> // FINAL SCENE ]</div>
+        <h1>THANKS FOR <span class="g">WATCHING</span> WITH <span class="c">US.</span></h1>
+        <p class="lead">Hope you loved <b id="cFilm">LES BRONZÉS FONT DU SKI.</b> — catch your breath, stay for the credits, and get hyped for <b>WES</b>!</p>
+      </div>
+      <div class="badges">
+        <div class="bdg"><span>01 // CO-HOSTS</span><b>BDE × BDS</b></div>
+        <div class="bdg"><span>02 // VENUE</span><b>AMPHI MARCONI</b></div>
+        <div class="bdg"><span>03 // WEBSITE v2</span><b>NOW LIVE 🚀</b></div>
+      </div>
+    </div>
+
+    <div class="card-slide" id="c2">
+      <div>
+        <div class="kick">[ NEW VERSION LIVE // BDE-BIB.WEB.APP ]</div>
+        <h1>EXPLORE <span class="c">WEBSITE v2</span> TONIGHT.</h1>
+        <p class="lead">Open your phone while the credits roll — the biggest Bed In Black update ever is unlocked for everyone.</p>
+      </div>
+      <div class="feat-list">
+        <div class="feat-row"><i>01</i><div><b>Supply Crates &amp; Agent Locker</b><small>3-drop rarity reveals, holographic cards, frames &amp; pets</small></div></div>
+        <div class="feat-row"><i>02</i><div><b>1v1 Elo Chess With Friends</b><small>Challenge classmates live &amp; climb the campus leaderboard</small></div></div>
+        <div class="feat-row"><i>03</i><div><b>Black Market Trades</b><small>Swap rare collectibles 1-to-1 with other agents</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reserved Top-Right PiP Theater Dock -->
+  <div class="pip-dock">
+    <div class="pip-head">
+      <span class="pip-live"><i></i>LIVE FINAL SCENE · FILM AUDIO ON</span>
+      <span>16:9 PiP DOCK</span>
+    </div>
+    <div class="pip-hole">FILM MINIMIZED HERE</div>
+  </div>
+
+  <!-- Bottom-Right Side-by-Side Logos + QR -->
+  <div class="br-panel">
+    <div class="crest">
+      <div class="crest-row">
+        <div class="porthole"><div class="porthole-in"><img src="/assets/bib-logo.png" alt="BIB"></div></div>
+        <div class="crest-x">×</div>
+        <div class="porthole bds"><div class="porthole-in"><img src="/assets/bds-logo.svg" alt="BDS"></div></div>
+      </div>
+      <div class="crest-cap">BED IN BLACK × BUREAU DES SPORTS</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="41" height="41" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM35 2h1v1h-1zM36 2h1v1h-1zM37 2h1v1h-1zM38 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM12 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM29 4h1v1h-1zM32 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM29 5h1v1h-1zM30 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM35 5h1v1h-1zM36 5h1v1h-1zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM32 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM35 8h1v1h-1zM36 8h1v1h-1zM37 8h1v1h-1zM38 8h1v1h-1zM10 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM27 9h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM25 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM37 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM23 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM34 11h1v1h-1zM37 11h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM28 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM33 13h1v1h-1zM36 13h1v1h-1zM37 13h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM35 14h1v1h-1zM36 14h1v1h-1zM38 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM31 15h1v1h-1zM34 15h1v1h-1zM36 15h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM31 16h1v1h-1zM33 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM37 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM29 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM33 17h1v1h-1zM34 17h1v1h-1zM36 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM32 18h1v1h-1zM33 18h1v1h-1zM35 18h1v1h-1zM36 18h1v1h-1zM37 18h1v1h-1zM38 18h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM36 19h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM33 20h1v1h-1zM36 20h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM21 21h1v1h-1zM28 21h1v1h-1zM32 21h1v1h-1zM34 21h1v1h-1zM36 21h1v1h-1zM37 21h1v1h-1zM38 21h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM36 22h1v1h-1zM37 22h1v1h-1zM38 22h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM34 23h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM32 24h1v1h-1zM35 24h1v1h-1zM36 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM35 25h1v1h-1zM36 25h1v1h-1zM38 25h1v1h-1zM2 26h1v1h-1zM4 26h1v1h-1zM8 26h1v1h-1zM12 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM24 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM32 26h1v1h-1zM33 26h1v1h-1zM36 26h1v1h-1zM38 26h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM24 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM37 27h1v1h-1zM4 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM33 28h1v1h-1zM35 28h1v1h-1zM5 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM19 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM32 29h1v1h-1zM33 29h1v1h-1zM36 29h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM34 30h1v1h-1zM36 30h1v1h-1zM38 30h1v1h-1zM10 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM17 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM11 32h1v1h-1zM12 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM18 33h1v1h-1zM19 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM26 33h1v1h-1zM30 33h1v1h-1zM34 33h1v1h-1zM36 33h1v1h-1zM37 33h1v1h-1zM2 34h1v1h-1zM4 34h1v1h-1zM5 34h1v1h-1zM6 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM11 34h1v1h-1zM13 34h1v1h-1zM14 34h1v1h-1zM15 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM20 34h1v1h-1zM23 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM32 34h1v1h-1zM33 34h1v1h-1zM34 34h1v1h-1zM35 34h1v1h-1zM36 34h1v1h-1zM37 34h1v1h-1zM38 34h1v1h-1zM2 35h1v1h-1zM4 35h1v1h-1zM5 35h1v1h-1zM6 35h1v1h-1zM8 35h1v1h-1zM11 35h1v1h-1zM12 35h1v1h-1zM13 35h1v1h-1zM14 35h1v1h-1zM16 35h1v1h-1zM19 35h1v1h-1zM21 35h1v1h-1zM22 35h1v1h-1zM27 35h1v1h-1zM28 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM2 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM8 36h1v1h-1zM14 36h1v1h-1zM15 36h1v1h-1zM16 36h1v1h-1zM18 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM28 36h1v1h-1zM32 36h1v1h-1zM35 36h1v1h-1zM37 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM11 37h1v1h-1zM12 37h1v1h-1zM13 37h1v1h-1zM16 37h1v1h-1zM17 37h1v1h-1zM18 37h1v1h-1zM20 37h1v1h-1zM22 37h1v1h-1zM26 37h1v1h-1zM28 37h1v1h-1zM32 37h1v1h-1zM33 37h1v1h-1zM34 37h1v1h-1zM36 37h1v1h-1zM37 37h1v1h-1zM2 38h1v1h-1zM3 38h1v1h-1zM4 38h1v1h-1zM5 38h1v1h-1zM6 38h1v1h-1zM7 38h1v1h-1zM8 38h1v1h-1zM12 38h1v1h-1zM13 38h1v1h-1zM14 38h1v1h-1zM16 38h1v1h-1zM18 38h1v1h-1zM19 38h1v1h-1zM20 38h1v1h-1zM21 38h1v1h-1zM22 38h1v1h-1zM23 38h1v1h-1zM24 38h1v1h-1zM25 38h1v1h-1zM28 38h1v1h-1zM29 38h1v1h-1zM36 38h1v1h-1zM37 38h1v1h-1zM38 38h1v1h-1z" fill="#050506"/></svg></div>
+      <b>bde-bib.web.app</b>
+      <small>WEBSITE v2 · CRATES · CHESS</small>
+    </div>
+  </div>
+
+  <div class="ticker"><div id="tick"></div></div>
+  <div class="scan"></div><div class="vig"></div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id), st = $('stage');
+  const fit = () => {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    st.style.transform = `translate(-50%,-50%) scale(${k})`;
+  };
+  addEventListener('resize', fit); fit();
+
+  const qp = new URLSearchParams(location.search);
+  const applyCfg = obj => {
+    if (!obj) return;
+    if (obj.top) $('cfgTop').textContent = obj.top;
+    if (obj.collab) {
+      $('cCollab').textContent = obj.collab;
+      $('cfgCollabLine').textContent = `SHARED EVENT // ${obj.collab} · ENDING SCREEN #1`;
+    }
+    if (obj.t1 || obj.t2) {
+      $('cFilm').textContent = [obj.t1 || '', obj.t2 || ''].join(' ').trim();
+    }
+  };
+  applyCfg(Object.fromEntries(qp.entries()));
+  addEventListener('message', ev => {
+    if (ev.data && ev.data.type === 'bib-cfg') applyCfg(ev.data.cfg);
+  });
+
+  $('bubs').innerHTML = Array.from({ length: 28 }, (_, i) => {
+    const sz = 9 + (i * 23 % 26), l = (i * 41 + 7) % 100, d = 7 + (i * 19 % 8), del = -((i * 13) % 12);
+    return `<i style="left:${l}%;width:${sz}px;height:${sz}px;animation-duration:${d}s;animation-delay:${del}s"></i>`;
+  }).join('');
+
+  const tk = ['BDE × BDS · WES WARM-UP', 'FINAL CREDITS IN PROGRESS', 'WEBSITE v2.0 LIVE ON BDE-BIB.WEB.APP', 'SUPPLY CRATES · 1v1 ELO CHESS · TRADES', 'THANK YOU FOR WATCHING WITH US']
+    .map(x => `<span>${x}</span><b>◆</b>`).join('');
+  $('tick').innerHTML = tk + tk + tk;
+
+  let cur = 0;
+  const slides = [$('c1'), $('c2')];
+  setInterval(() => {
+    slides[cur].classList.remove('on');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('on');
+  }, 18000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+1
+00:00:00,500 --> 00:00:03,800
+BIB Cinema ready: French audio + English subtitles active.
+
+2
+00:00:04,200 --> 00:00:07,500
+<i>Use Settings on your phone to adjust size, background &amp; sync.</i>

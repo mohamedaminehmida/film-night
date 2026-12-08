@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIB · Countdown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+/* BIB · countdown before the film (OBS: Browser source 1920×1080, tick "Refresh browser when scene becomes active").
+   Starts as soon as it is shown. Length: add ?s=30 to the file address (default 10 seconds). ?intro=0 skips the 3 s opening, ?sound=0 mutes. Ends on black, ready for the film. */
+:root{--sig:#7fe3c2;--red:#ff4d5e;--disp:'Michroma','Bahnschrift','Eurostile',Arial,sans-serif;--cond:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif;--mono:'JetBrains Mono',Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;color:#f4f5f7}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;background:radial-gradient(1100px 700px at 50% 50%,#0f1115,#030304 72%)}
+.grid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:80px 80px;opacity:.16;mask-image:radial-gradient(closest-side,#000 35%,transparent 100%)}
+.corner{position:absolute;width:70px;height:70px;border:3px solid rgba(255,255,255,.85)}
+.c1{left:56px;top:56px;border-right:0;border-bottom:0}.c2{right:56px;top:56px;border-left:0;border-bottom:0}.c3{left:56px;bottom:56px;border-right:0;border-top:0}.c4{right:56px;bottom:56px;border-left:0;border-top:0}
+.top{position:absolute;left:120px;right:120px;top:92px;display:flex;justify-content:space-between;font:700 22px var(--mono);letter-spacing:.5em;color:#cfd2d8}
+.top2{position:absolute;left:120px;right:120px;top:140px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35);display:flex;justify-content:space-between;font:400 19px var(--mono);letter-spacing:.42em;color:#8b9099}
+.rec i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 16px var(--red);margin-right:14px;animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:.15}}
+.mid{position:absolute;inset:0;display:grid;place-items:center}
+.ring{position:relative;width:500px;height:500px;margin-top:56px}
+.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:rgba(255,255,255,.1);stroke-width:6}
+.ring .fg{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 12px rgba(255,255,255,.5))}
+.ring .ticks line{stroke:rgba(255,255,255,.35);stroke-width:3}
+.num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.num b{display:block;font:400 220px/1 var(--cond);letter-spacing:.01em;text-shadow:0 0 50px rgba(255,255,255,.25)}
+.num b.pop{animation:pop .9s cubic-bezier(.2,.9,.2,1)}@keyframes pop{0%{transform:scale(1.35);filter:blur(8px);opacity:.2}100%{transform:none;filter:none;opacity:1}}
+.num small{display:block;margin-top:6px;font:700 20px var(--mono);letter-spacing:.5em;color:#8b9099}
+.kick{position:absolute;left:0;right:0;top:208px;text-align:center;font:400 22px var(--mono);letter-spacing:.5em;color:#8b9099}
+.kick b{display:block;margin-top:16px;font:400 44px var(--disp);letter-spacing:.08em;color:#fff}
+.bottom{position:absolute;left:0;right:0;bottom:110px;text-align:center;font:400 54px var(--disp);letter-spacing:.02em}
+.bottom small{display:block;margin-top:14px;font:400 22px var(--mono);letter-spacing:.45em;color:#8b9099}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.8) 100%);pointer-events:none}
+.final .ring .fg{stroke:var(--red);filter:drop-shadow(0 0 16px rgba(255,77,94,.7))}
+.final .num b{color:#fff}
+.shake{animation:shake .25s}@keyframes shake{25%{transform:translate(6px,-3px)}50%{transform:translate(-5px,2px)}75%{transform:translate(3px,3px)}}
+.granted{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none}
+.granted div{font:400 120px var(--disp);letter-spacing:.06em;text-align:center}
+.granted small{display:block;margin-top:24px;font:700 26px var(--mono);letter-spacing:.6em;color:var(--sig)}
+.white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.black{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.6s ease}
+#stage{background:#000}
+#scr{position:absolute;inset:0;background:radial-gradient(1100px 700px at 50% 50%,#0f1115,#030304 72%);clip-path:inset(50% 0 50% 0)}
+.bootline{position:absolute;left:0;right:0;top:539px;height:3px;background:#fff;box-shadow:0 0 18px #fff,0 0 60px rgba(127,227,194,.8);transform:scaleX(0);opacity:0;pointer-events:none}
+.pre{opacity:0}
+.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font:400 16px var(--mono);letter-spacing:.3em;color:#555;display:none}
+</style>
+</head>
+<body>
+<div id="stage"><div id="scr">
+  <div class="grid pre"></div>
+  <div class="corner c1 pre"></div><div class="corner c2 pre"></div><div class="corner c3 pre"></div><div class="corner c4 pre"></div>
+  <div class="top pre"><span>BED IN BLACK</span><span class="rec"><i></i>SCREENING Nº03</span></div>
+  <div class="top2 pre"><span>STATUS: DECLASSIFIED // ACCESS: GRANTED</span><span>BIB // EURECOM 26/27</span></div>
+  <div class="kick pre" id="kick">[ MISSION BRIEFING ]<b>THE SCREENING BEGINS IN</b></div>
+  <div class="mid" id="mid"><div class="ring">
+    <svg viewBox="0 0 640 640"><g class="ticks pre" id="ticks"></g><circle class="bg" cx="320" cy="320" r="290"/><circle class="fg" id="fg" cx="320" cy="320" r="290"/></svg>
+    <div class="num"><div class="pre" id="numw"><b id="n">10</b><small id="unit">SECONDS</small></div></div>
+  </div></div>
+  <div class="bottom pre" id="bottom">MEN IN BLACK II.<small>PHONES ON SILENT · LIGHTS OFF</small></div>
+  <div class="granted" id="granted"><div>ACCESS GRANTED<small>ENJOY THE FILM, AGENTS</small></div></div>
+  <div class="scan"></div><div class="vig"></div>
+  </div><div class="bootline" id="bootline"></div>
+  <div class="white" id="white"></div><div class="black" id="black"></div>
+  <div class="hint" id="hint">CLICK ONCE TO ENABLE SOUND</div>
+</div>
+<script>
+(() => {
+  const st = document.getElementById('stage'), fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); st.style.transform = `translate(-50%,-50%) scale(${k})`; };
+  addEventListener('resize', fit); fit();
+  const q = new URLSearchParams(location.search), total = Math.max(3, Math.min(3600, +q.get('s') || 10)), sound = q.get('sound') !== '0', volK = Math.max(0, Math.min(1.5, q.get('vol') != null ? +q.get('vol') : 1));
+  if (q.get('title')) document.getElementById('bottom').firstChild.textContent = q.get('title') + ' ';
+  if (q.get('top')) document.querySelector('.top .rec').lastChild.textContent = q.get('top');
+  const C = 2 * Math.PI * 290, fg = document.getElementById('fg'), n = document.getElementById('n'), unit = document.getElementById('unit'), mid = document.getElementById('mid');
+  fg.style.strokeDasharray = C;
+  let tk = ''; for (let i = 0; i < 60; i++) { const a = i / 60 * Math.PI * 2, r1 = i % 5 ? 306 : 300, r2 = 316; tk += `<line x1="${320 + Math.cos(a) * r1}" y1="${320 + Math.sin(a) * r1}" x2="${320 + Math.cos(a) * r2}" y2="${320 + Math.sin(a) * r2}"/>`; } document.getElementById('ticks').innerHTML = tk;
+  const ping = ev => { try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'bib-ev', ev }, '*'); fetch('/ev/' + ev, { method: 'POST', keepalive: true }).catch(() => {}); } catch (e) {} };
+  /* ---------- sound: everything is synthesised (no files) ---------- */
+  let ac = null, out = null, drone = null;
+  function A() {
+    if (!sound) return null;
+    try {
+      if (!ac) {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
+        out = ac.createGain(); out.gain.value = 0.9 * volK;
+        // a short echo so the hits sound like a big room
+        const dl = ac.createDelay(1), fb = ac.createGain(), wet = ac.createGain(), lp = ac.createBiquadFilter();
+        dl.delayTime.value = 0.23; fb.gain.value = 0.32; wet.gain.value = 0.28; lp.type = 'lowpass'; lp.frequency.value = 1800;
+        out.connect(comp); out.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(wet); wet.connect(comp);
+        comp.connect(ac.destination);
+      }
+      if (ac.state === 'suspended') ac.resume();
+      return ac;
+    } catch (e) { return null; }
+  }
+  let nbuf = null;
+  const noise = () => { if (nbuf) return nbuf; nbuf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); const d = nbuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return nbuf; };
+  // "DUN": a deep cinematic hit (falling sub + body + thump)
+  function dun(f, vol, len, at) {
+    const c = A(); if (!c) return; const t = c.currentTime + (at || 0);
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f * 2.4, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.09);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.1);
+    const o2 = c.createOscillator(), g2 = c.createGain(), f2 = c.createBiquadFilter();
+    o2.type = 'sawtooth'; o2.frequency.value = f; f2.type = 'lowpass'; f2.frequency.setValueAtTime(900, t); f2.frequency.exponentialRampToValueAtTime(90, t + len * 0.7);
+    g2.gain.setValueAtTime(0.0001, t); g2.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.01); g2.gain.exponentialRampToValueAtTime(0.0001, t + len * 0.8);
+    o2.connect(f2); f2.connect(g2); g2.connect(out); o2.start(t); o2.stop(t + len + 0.1);
+    const n = c.createBufferSource(), nf = c.createBiquadFilter(), ng = c.createGain();
+    n.buffer = noise(); nf.type = 'lowpass'; nf.frequency.value = 500; ng.gain.setValueAtTime(vol * 0.6, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+    n.connect(nf); nf.connect(ng); ng.connect(out); n.start(t); n.stop(t + 0.2);
+  }
+  // clock "tick" between hits
+  function tick(at, vol) {
+    const c = A(); if (!c) return; const t = c.currentTime + (at || 0);
+    const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    n.buffer = noise(); f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = 6;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+    n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + 0.06);
+  }
+  // whoosh: filtered noise sweeping up (intro) or down (finale)
+  function whoosh(f1, f2, len, vol, at) {
+    const c = A(); if (!c) return; const t = c.currentTime + (at || 0);
+    const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    n.buffer = noise(); n.loop = true; f.type = 'bandpass'; f.Q.value = 1.4;
+    f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + len * 0.85); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + len + 0.05);
+  }
+  // suspense drone: low detuned saws, the filter opens and the pitch creeps up until zero
+  function startDrone(len) {
+    const c = A(); if (!c || drone) return; const t = c.currentTime;
+    const g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.Q.value = 3;
+    f.frequency.setValueAtTime(110, t); f.frequency.exponentialRampToValueAtTime(1400, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 1.5); g.gain.exponentialRampToValueAtTime(0.11, t + len);
+    const os = [55, 55.4, 82.4].map((hz, i) => { const o = c.createOscillator(); o.type = i === 2 ? 'triangle' : 'sawtooth'; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(hz * 1.5, t + len); o.connect(f); o.start(t); return o; });
+    f.connect(g); g.connect(out); drone = { g, os };
+  }
+  function stopDrone() { if (!drone || !ac) return; const t = ac.currentTime; drone.g.gain.cancelScheduledValues(t); drone.g.gain.setValueAtTime(drone.g.gain.value, t); drone.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.08); drone.os.forEach(o => o.stop(t + 0.1)); drone = null; }
+  function chime(at) {
+    const c = A(); if (!c) return; const t = c.currentTime + (at || 0);
+    [659.3, 987.8, 1318.5].forEach((hz, i) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = hz; g.gain.setValueAtTime(0.0001, t + i * 0.06); g.gain.exponentialRampToValueAtTime(0.06, t + i * 0.06 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.06 + 2.2); o.connect(g); g.connect(out); o.start(t + i * 0.06); o.stop(t + 2.6); });
+  }
+  // browsers (not OBS) block sound until a click: unlock on the first click or key
+  const unlock = () => { A(); document.getElementById('hint').style.display = 'none'; };
+  addEventListener('pointerdown', unlock); addEventListener('keydown', unlock);
+  if (sound) setTimeout(() => { if (!ac || ac.state !== 'running') document.getElementById('hint').style.display = 'block'; }, 400);
+
+  /* ---------- opening (≈3 s): screen switches on, HUD builds, "dun… dun", then the 10 slams in ---------- */
+  const $ = id => document.getElementById(id), INTRO = q.get('intro') === '0' ? 0 : 3.1;
+  const show = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'forwards', easing: 'cubic-bezier(.2,.8,.2,1)' }, o));
+  function intro() {
+    const line = $('bootline'), scr = $('scr');
+    if (!INTRO) { scr.style.clipPath = 'none'; document.querySelectorAll('.pre').forEach(e => e.style.opacity = 1); return; }
+    fg.style.strokeDashoffset = C;
+    whoosh(200, 2400, 1.0, 0.09, 0.05); A() && startDrone(INTRO + total);
+    show(line, [{ opacity: 0, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(.02)', offset: .25 }, { opacity: 1, transform: 'scaleX(1)' }], { duration: 520, delay: 150 });
+    show(scr, [{ clipPath: 'inset(50% 0 50% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 480, delay: 680, easing: 'cubic-bezier(.7,0,.2,1)' });
+    show(line, [{ opacity: 1 }, { opacity: 0 }], { duration: 380, delay: 760 });
+    show(scr, [{ opacity: 1 }, { opacity: .55 }, { opacity: 1 }, { opacity: .8 }, { opacity: 1 }], { duration: 300, delay: 1160, fill: 'none' });
+    document.querySelectorAll('.grid').forEach(e => show(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 800, delay: 900 }));
+    const off = { c1: [-60, -60], c2: [60, -60], c3: [-60, 60], c4: [60, 60] };
+    Object.keys(off).forEach(k => show(document.querySelector('.' + k), [{ opacity: 0, transform: `translate(${off[k][0]}px,${off[k][1]}px)` }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 1000 }));
+    document.querySelectorAll('.top,.top2').forEach((e, i) => show(e, [{ opacity: 0, letterSpacing: '1.2em', filter: 'blur(6px)' }, { opacity: 1, letterSpacing: '', filter: 'none' }], { duration: 700, delay: 1150 + i * 120 }));
+    show($('ticks'), [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 1300 });
+    fg.animate([{ strokeDashoffset: C }, { strokeDashoffset: 0 }], { duration: 1300, delay: 1350, fill: 'forwards', easing: 'cubic-bezier(.6,0,.2,1)' });
+    show($('kick'), [{ opacity: 0, transform: 'translateX(-14px)' }, { opacity: 1, transform: 'translateX(10px)', offset: .3 }, { opacity: .3, offset: .45 }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 1600 });
+    show(document.querySelector('.bottom'), [{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 2200 });
+    dun(41.2, 0.55, 1.5, 1.55); dun(43.65, 0.6, 1.6, 2.25);   // dun… dun
+  }
+
+  const t0 = performance.now() + INTRO * 1000; let shown = -1, done = false;
+  function frame() {
+    const now = performance.now();
+    if (now < t0) { requestAnimationFrame(frame); return; }
+    const el = (now - t0) / 1000, left = Math.max(0, total - el), s = Math.ceil(left);
+    if (shown === -1) { document.getAnimations().forEach(a => { try { a.commitStyles(); } catch (e) {} a.cancel(); }); fg.style.strokeDashoffset = 0; $('numw').style.opacity = 1; mid.classList.add('shake'); }
+    fg.style.strokeDashoffset = C * (1 - left / total);
+    if (s !== shown && !done) {
+      const first = shown === -1; shown = s;
+      if (s >= 60) { const m = Math.floor(s / 60), r = s % 60; n.textContent = m + ':' + String(r).padStart(2, '0'); unit.textContent = 'MINUTES'; }
+      else { n.textContent = s; unit.textContent = s === 1 ? 'SECOND' : 'SECONDS'; }
+      n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
+      if (s <= 10 && s > 0) {
+        st.classList.add('final'); mid.classList.remove('shake'); void mid.offsetWidth; mid.classList.add('shake');
+        const k = (10 - s) / 9;                              // 0 at 10 → 1 at 1: louder, higher, closer
+        const f = s % 2 ? 41.2 : 43.65;                       // the two alternating low notes (dun… dun…)
+        dun(f * (1 + k * 0.5), (first ? 0.75 : 0.42 + k * 0.3), 1.1);
+        if (s <= 3) dun(f * 1.5, 0.5, 0.6, 0.22);              // heartbeat double hit on the last three
+        tick(0.5, 0.05 + k * 0.05);
+      } else if (s > 10) { tick(0, 0.05); if (first) dun(41.2, 0.7, 1.4); }
+      if (s === 0) finish();
+    }
+    if (!done) requestAnimationFrame(frame);
+  }
+  if (!INTRO) startDrone(total);
+  function finish() {   // the neuralyzer flash, "access granted", then black: switch to the film scene
+    done = true; stopDrone();
+    dun(32.7, 0.9, 3, 0); whoosh(5000, 120, 1.6, 0.12, 0); chime(0.18);
+    const w = $('white'), g = $('granted');
+    w.animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 0 }], { duration: 1400, easing: 'ease-out' });
+    ['kick', 'mid', 'bottom'].forEach(id => $(id).style.opacity = 0);
+    g.animate([{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 250, fill: 'forwards' });
+    setTimeout(() => { $('black').style.opacity = 1; ping('countdown-done'); }, 3200);
+  }
+  intro();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
