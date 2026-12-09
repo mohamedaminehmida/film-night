@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050608">
 <title>BIB · Cinema Remote</title>
+<style id="bib-fonts">/* v2: fonts bundled in /assets (works offline) */
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/font-jetbrains-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/font-jetbrains-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/font-jetbrains-mono-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/font-jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 :root{--bg:#06070a;--card:#101319;--card2:#161a22;--line:#252a35;--tx:#f3f5f8;--mute:#8e96a3;--sig:#7fe3c2;--gold:#ffd36b;--red:#ff4d5e;--amber:#ffc65a;--mono:ui-monospace,'JetBrains Mono',Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -40,6 +46,10 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;pad
 .act.pa{background:linear-gradient(135deg,#ff808b,#eb4758);color:#1f0206;text-align:center;padding:16px 8px}
 .act.re{background:linear-gradient(135deg,#ffd98a,#f2b846);color:#1d1202;text-align:center;padding:16px 8px}
 .act.en{background:linear-gradient(135deg,#2a2f3a,#181b22);color:#f3f5f8;border:1px solid #3a404d;text-align:center;padding:16px 8px}
+.act.gf{background:linear-gradient(135deg,#7ff0e0,#2bb8a6);color:#02201c}
+.giftbox{margin-top:10px;display:none;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid rgba(56,214,196,.45);background:rgba(56,214,196,.08)}.giftbox.on{display:flex}
+.giftbox b{font:800 30px ui-monospace,Consolas,monospace;letter-spacing:.08em;color:#bff7ee;min-width:56px;text-align:center}.giftbox small{display:block;color:#a9c9c4;font-size:12px}
+textarea.in{width:100%;min-height:84px;background:#07080b;border:1px solid var(--line);color:#fff;border-radius:9px;padding:10px;font:12px ui-monospace,Consolas,monospace;word-break:break-all}
 .act.cur{box-shadow:0 0 0 2px #fff,0 8px 24px rgba(127,227,194,.22)}
 h2{margin:20px 0 8px;font:700 10.5px var(--mono);letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
@@ -143,7 +153,12 @@ input.in,select.in{width:100%;background:#07080b;border:1px solid var(--line);co
       ◳ PIP ENDING #1 (FILM TOP-RIGHT)
       <small>Auto at 1:24:02 → minimizes film top-right until 1:25:03</small>
     </button>
+    <button type="button" class="act gf" data-a="gift" id="btnGift">
+      🎁 GIFT · CADEAU (QR + CODE)
+      <small id="giftHint">Full-screen QR + code that changes every 20 s + the souvenirs. Back: WAITING SCREEN.</small>
+    </button>
   </div>
+  <div class="giftbox" id="giftBox"><b id="giftCode">--</b><span><span id="giftTitle">—</span><small id="giftSub">Same code as on the site › Gifts › Show the QR. Different? Fix the clock offset in Settings › Gift.</small></span></div>
   <p class="note" id="holdHint" style="margin-top:8px;min-height:1.4em">Safety Hold (3.0s) active: hold any main button for 3 seconds to trigger.</p>
 
   <!-- Scrubber -->
@@ -349,6 +364,17 @@ input.in,select.in{width:100%;background:#07080b;border:1px solid var(--line);co
       <button type="button" class="btn sig" id="sSaveMeta" style="width:100%;margin-top:10px">Apply Text to Projector</button>
     </div>
 
+    <!-- 4b. Event gift (site › Gifts › Cinema key) -->
+    <div class="card">
+      <h2 style="margin-top:0">🎁 EVENT GIFT · CADEAU (SITE › GIFTS)</h2>
+      <p class="note" id="sGiftStat">No gift key.</p>
+      <label class="fld">Cinema key (site › Gifts › your gift › Cinema key › Copy)<textarea class="in" id="sGiftKey" placeholder="BIBGIFT1:…" autocomplete="off" spellcheck="false"></textarea></label>
+      <div class="row two" style="margin-top:8px"><button type="button" class="btn sig" id="sGiftSave">Save the key</button><button type="button" class="btn" id="sGiftClear">Remove the key</button></div>
+      <div class="tg" style="margin-top:10px"><span><b>QR card in the waiting loop</b><small class="note" style="display:block">Every loop of the waiting screen shows the QR + code for 18 s</small></span><label class="sw"><input type="checkbox" id="sGiftLoop"><i></i></label></div>
+      <label class="fld">Clock correction (seconds, only if the code differs from your phone)<div class="row two"><input class="in" id="sGiftOff" type="number" inputmode="numeric" min="-600" max="600" step="1"><button type="button" class="btn" id="sGiftOffGo">Apply</button></div></label>
+      <p class="note">The key stays on this PC (cinema_config.json); the screen only gets the code. After "End of the event" on the site, remove the key (or turn the loop off).</p>
+    </div>
+
     <!-- 5. Live Pop-ups over the Film -->
     <div class="card">
       <h2 style="margin-top:0">LIVE POP-UPS OVER FILM</h2>
@@ -410,7 +436,7 @@ input.in,select.in{width:100%;background:#07080b;border:1px solid var(--line);co
   };
 
   function postAction(a, extra) {
-    return api('/api/action', Object.assign({ a }, extra || {})).then(() => fetchFullState()).catch(() => {});
+    return api('/api/action', Object.assign({ a }, extra || {})).then(r => { if (r && r.ok === false && r.msg) { $('holdHint').textContent = '⚠ ' + r.msg; $('holdHint').style.color = '#ff9aa4'; } return fetchFullState(); }).catch(() => {});
   }
   function postSettings(patch) {
     holdLockUntil = Date.now() + 900;
@@ -627,7 +653,7 @@ input.in,select.in{width:100%;background:#07080b;border:1px solid var(--line);co
   $('sPuHide').onclick = () => api('/api/popup', { show: null });
 
   // Render UI
-  const MODE_LBL = { waiting: 'WAITING SCREEN', countdown: 'COUNTDOWN', film: 'FILM PLAYING', pause: 'PAUSED · SIGNAL LOST', back: "WE'RE BACK…", outro_pip: 'ENDING #1 · FILM TOP-RIGHT', outro: 'FINISHED · FULL ENDING #2' };
+  const MODE_LBL = { gift: 'GIFT · QR + CODE', waiting: 'WAITING SCREEN', countdown: 'COUNTDOWN', film: 'FILM PLAYING', pause: 'PAUSED · SIGNAL LOST', back: "WE'RE BACK…", outro_pip: 'ENDING #1 · FILM TOP-RIGHT', outro: 'FINISHED · FULL ENDING #2' };
   function renderState() {
     if (!S || !S.cfg) return;
     const c = S.cfg, sc = S.screen || {}, sb = S.subs || {};
@@ -733,7 +759,20 @@ input.in,select.in{width:100%;background:#07080b;border:1px solid var(--line);co
     $('sAutoEnd').checked = c.auto_end_on !== false;
     $('sHold').checked = !!c.hold_confirm;
     $('sLog').textContent = (S.log || []).join('\n') || 'Ready.';
+    const gf = S.gift || { on: false };
+    $('sGiftStat').textContent = gf.on ? `Gift: ${gf.title || gf.id} · ${gf.n} item(s)` : 'No gift key: the Gift button and the QR card are off.';
+    $('btnGift').style.opacity = gf.on ? '' : '.45';
+    $('sGiftLoop').checked = c.gift_loop !== false;
+    if (document.activeElement !== $('sGiftOff')) $('sGiftOff').value = +c.gift_offset_s || 0;
+    giftOn = !!gf.on; $('giftBox').classList.toggle('on', giftOn); if (giftOn) $('giftTitle').textContent = gf.title || gf.id;
   }
+  /* the live gift code (same endpoint as the screen; the key itself never leaves the PC) */
+  let giftOn = false;
+  setInterval(() => { if (!giftOn) return; fetch('/gift/now?k=' + encodeURIComponent(K), { cache: 'no-store' }).then(r => r.json()).then(d => { if (d && d.on) { $('giftCode').textContent = d.code; $('giftSub').textContent = `Changes in ${Math.ceil(d.left_ms / 1000)} s · same code as the site (Gifts › Show the QR)`; } }).catch(() => {}); }, 1000);
+  $('sGiftSave').onclick = async () => { const k = $('sGiftKey').value.trim(); if (!k) return; const r = await postSettings({ gift_key: k }); if (r && r.ok === false) { $('sGiftStat').textContent = '⚠ ' + (r.msg || 'Invalid key'); return; } $('sGiftKey').value = ''; fetchFullState(); };
+  $('sGiftClear').onclick = async () => { await postSettings({ gift_key: '' }); fetchFullState(); };
+  $('sGiftLoop').onchange = e => postSettings({ gift_loop: e.target.checked });
+  $('sGiftOffGo').onclick = () => postSettings({ gift_offset_s: Math.round(+$('sGiftOff').value || 0) }).then(fetchFullState);
 
   async function fetchFullState() {
     S = await api('/api/state');

@@ -14,12 +14,17 @@ Endpoints:
   POST /api/popup         -> Trigger / hide overlay pop-up over the film
   POST /screen/heartbeat  -> Cursor/playing/audio/fullscreen telemetry from /screen
   POST /ev/<name>         -> Scene transition callback (countdown-done, back-done)
+  GET  /gift/now          -> Event gift (site "Gifts" page): current 2-digit code, seconds left, QR, items (never the key).
+                             Projector PC (127.0.0.1) or a remote with the PIN only.
   GET  /media/film        -> HTTP 206 Partial Content byte-range streamer for active local video
   GET  /subs/cues         -> Parsed subtitle cues [[start_ms, end_ms, html], ...]
 """
 import argparse
+import base64
 import bisect
 import glob
+import hashlib
+import hmac
 import html as H
 import json
 import mimetypes
@@ -96,6 +101,14 @@ DEFAULT_CFG = {
     'popup_dur': 10,
     'next_title': 'SHARED LUNCH',
     'next_sub': 'Coming soon · EURECOM',
+    # v2: optional lines for agent K-9's speech bubble on the Waiting screen (empty = built-in French lines).
+    # Only kept here so the server does not drop the key when it rewrites cinema_config.json.
+    'k9_lines': [],
+    # Event gifts (site › Gifts › Cinema key): the key holds the gift id + its secret; this server computes the same rotating
+    # code as the site, offline. gift_loop = QR card in the waiting-screen loop; gift_offset_s = correction if this PC's clock is off.
+    'gift_key': '',
+    'gift_loop': True,
+    'gift_offset_s': 0,
 }
 
 LOCK = threading.RLock()
@@ -145,6 +158,55 @@ def save_cfg():
 
 
 save_cfg()
+
+# ---------------------------------------------------------------- Event gifts (offline rotating code)
+GIFT_STEP = 20  # seconds; same as the site (Drops.gs / js/gifts.js)
+
+
+def gift_parse(key):
+    """'BIBGIFT1:<base64url json>' -> dict(id, k, t, u, items) or None"""
+    key = str(key or '').strip()
+    if not key.startswith('BIBGIFT1:'):
+        return None
+    try:
+        raw = key[9:]
+        raw += '=' * (-len(raw) % 4)
+        d = json.loads(base64.urlsafe_b64decode(raw.encode('ascii')).decode('utf-8'))
+        if not (isinstance(d, dict) and re.fullmatch(r'[a-z0-9][a-z0-9-]{3,39}', str(d.get('id') or '')) and re.fullmatch(r'[a-f0-9]{32,128}', str(d.get('k') or ''))):
+            return None
+        u = str(d.get('u') or '')
+        if not re.fullmatch(r'(https://[\w.-]+|http://(127\.0\.0\.1|localhost)(:\d+)?)(/[\w./-]*)?\?gift=[a-z0-9-]{4,40}', u):   # https only (http: local tests)
+            return None
+        items = [x for x in (d.get('items') or []) if isinstance(x, dict) and re.fullmatch(r'[\w-]{1,40}', str(x.get('id') or ''))][:8]
+        return {'id': d['id'], 'k': d['k'], 't': str(d.get('t') or '')[:80], 'u': u, 'items': items}
+    except Exception:
+        return None
+
+
+def gift_code(secret, gid, step):
+    """HMAC-SHA256(secret, 'BIB-GIFT:<id>:<step>'), first 4 bytes big-endian, mod 100 -> '07' (identical to the site)"""
+    d = hmac.new(str(secret).encode('utf-8'), ('BIB-GIFT:%s:%d' % (gid, step)).encode('utf-8'), hashlib.sha256).digest()
+    return '%02d' % (int.from_bytes(d[:4], 'big') % 100)
+
+
+GIFT = gift_parse(CFG.get('gift_key'))
+_GIFT_QR = {}
+
+
+def gift_now():
+    if not GIFT:
+        return {'on': False}
+    now = time.time() + int(CFG.get('gift_offset_s') or 0)
+    step = int(now // GIFT_STEP)
+    if GIFT['u'] not in _GIFT_QR:
+        _GIFT_QR.clear()
+        _GIFT_QR[GIFT['u']] = qr_svg(GIFT['u'])
+    return {
+        'on': True, 'id': GIFT['id'], 'title': GIFT['t'], 'url': GIFT['u'], 'items': GIFT['items'],
+        'code': gift_code(GIFT['k'], GIFT['id'], step), 'step': step,
+        'left_ms': int((GIFT_STEP - (now % GIFT_STEP)) * 1000), 'step_ms': GIFT_STEP * 1000,
+        'loop': bool(CFG.get('gift_loop', True)), 'qr': _GIFT_QR[GIFT['u']],
+    }
 
 LOG = []
 
@@ -409,7 +471,8 @@ def public_state(include_files=False):
                 'now': subs_now(sub_ms),
                 'demo': SUB['demo_until'] > time.time(),
             },
-            'cfg': {k: v for k, v in CFG.items() if k != 'access_code'},
+            'cfg': {k: v for k, v in CFG.items() if k not in ('access_code', 'gift_key')},
+            'gift': ({'on': True, 'id': GIFT['id'], 'title': GIFT['t'], 'n': len(GIFT['items'])} if GIFT else {'on': False}),
             'music_options': available_music_tracks(),
             'log': LOG[-10:],
         }
@@ -583,6 +646,17 @@ def handle_action(body):
         elif a == 'fullscreen':
             issue_cmd('fullscreen')
 
+        elif a == 'gift':
+            # Event gift: QR + rotating code + the items, full screen (back with the 'waiting' action). The film is paused.
+            if not GIFT:
+                return {'ok': False, 'msg': 'No gift key: paste the cinema key first (Settings > Gift).'}
+            cancel_auto_timer()
+            STATE['mode'] = 'gift'
+            STATE['mode_at'] = time.time()
+            STATE['seq'] += 1
+            issue_cmd('pause')
+            log('Screen -> GIFT QR (%s)' % GIFT['id'])
+
         else:
             return {'ok': False, 'msg': 'Unknown action: ' + a}
 
@@ -591,6 +665,7 @@ def handle_action(body):
 
 
 def handle_settings(body):
+    global GIFT
     reload_sub = False
     vid_changed = False
     with LOCK:
@@ -677,6 +752,20 @@ def handle_settings(body):
                 CFG['popup_size'] = max(0.4, min(1.4, float(v)))
             elif k == 'popup_dur':
                 CFG['popup_dur'] = max(3, min(60, int(v)))
+            elif k == 'gift_key':
+                g = gift_parse(v)
+                if str(v or '').strip() and not g:
+                    return {'ok': False, 'msg': 'Invalid cinema key'}
+                CFG['gift_key'] = str(v or '').strip() if g else ''
+                GIFT = g
+                log('Gift key %s' % (('set: ' + g['id']) if g else 'removed'))
+                if not g and STATE['mode'] == 'gift':
+                    STATE['mode'] = 'waiting'
+                    STATE['seq'] += 1
+            elif k == 'gift_loop':
+                CFG['gift_loop'] = bool(v)
+            elif k == 'gift_offset_s':
+                CFG['gift_offset_s'] = max(-600, min(600, int(v)))
         if int(CFG.get('full_end_sec') or 0) <= int(CFG.get('pip_start_sec') or 0):
             CFG['full_end_sec'] = int(CFG.get('pip_start_sec') or 0) + 5
         save_cfg()
@@ -1033,6 +1122,11 @@ class Handler(BaseHTTPRequestHandler):
             subs_load(False)
             with LOCK:
                 return self._out(200, json.dumps({'ver': SUB['ver'], 'cues': SUB['cues']}, ensure_ascii=False))
+        if path == '/gift/now':
+            # the projector (same PC) or a remote with the PIN only: someone elsewhere on the network must not read the code
+            if self.client_address[0] not in ('127.0.0.1', '::1', '::ffff:127.0.0.1') and not self._auth(q):
+                return self._out(403, '{"error":"code"}')
+            return self._out(200, json.dumps(gift_now(), ensure_ascii=False))
         if path == '/screen/state':
             return self._out(200, json.dumps(public_state(include_files=True), ensure_ascii=False))
         if path == '/api/events':
@@ -1231,7 +1325,15 @@ def main():
     ap = argparse.ArgumentParser(description='BIB Cinema All-in-One Server')
     ap.add_argument('--port', type=int, default=8090)
     ap.add_argument('--open-screen', action='store_true')
+    ap.add_argument('--gift-selftest', action='store_true', help='check the gift code against the site (known vector) and exit')
     args = ap.parse_args()
+    if args.gift_selftest:
+        got = gift_code('0123456789abcdef', 'skisub-x1y2z3', 88651234)
+        print('gift code self-test:', 'OK' if got == '29' else 'MISMATCH', got)
+        if GIFT:
+            g = gift_now()
+            print('gift %s · code now %s · %d s left · %d items' % (GIFT['id'], g['code'], g['left_ms'] // 1000, len(GIFT['items'])))
+        return
     PORT = args.port
     no_quick_edit()
     subs_load(True)

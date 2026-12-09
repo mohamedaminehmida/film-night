@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIB · Event gift</title>
+<style id="bib-fonts">
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-bebas-neue-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-bebas-neue-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-jetbrains-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-jetbrains-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:block;src:url(/assets/font-jetbrains-mono-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:block;src:url(/assets/font-jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-michroma-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-michroma-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-manrope-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-manrope-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(/assets/font-manrope-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(/assets/font-manrope-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:block;src:url(/assets/font-manrope-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:block;src:url(/assets/font-manrope-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(/assets/font-manrope-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(/assets/font-manrope-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:800;font-display:block;src:url(/assets/font-manrope-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:800;font-display:block;src:url(/assets/font-manrope-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<style>
+/* BIB Cinema v2 · Event gift: QR code + 2-digit code (changes every 20 s) + the souvenirs, full screen.
+   Data: /gift/now (this local server). Art: /assets/ecofx.js (copy of the site's art library) + /assets/gift-show.js. Offline. */
+:root{--ink:#f4f5f7;--sig:#7fe3c2;--sea:#38d6c4;--cyan:#5fc4ff;--gold:#ffd36b;--red:#ff4d5e;
+  --disp:'Michroma','Bahnschrift','Eurostile',Arial,sans-serif;--cond:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif;--mono:'JetBrains Mono',Consolas,monospace;--body:'Manrope','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#020812;overflow:hidden;color:var(--ink);font-family:var(--body)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;overflow:hidden;z-index:1}
+.corner{position:absolute;width:70px;height:70px;border:3px solid rgba(159,211,255,.82);z-index:12}
+.c1{left:56px;top:46px;border-right:0;border-bottom:0}.c2{right:56px;top:46px;border-left:0;border-bottom:0}.c3{left:56px;bottom:46px;border-right:0;border-top:0}.c4{right:56px;bottom:46px;border-left:0;border-top:0}
+.top{position:absolute;left:120px;right:120px;top:64px;display:flex;justify-content:space-between;align-items:center;font:700 21px var(--mono);letter-spacing:.3em;color:#eef6ff;z-index:12}
+.top .rec i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--sea);box-shadow:0 0 16px var(--sea);margin-right:14px;animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:.15}}
+.hud-line{position:absolute;left:120px;right:120px;top:118px;height:1px;background:linear-gradient(90deg,rgba(159,211,255,.45),rgba(159,211,255,.12) 60%,rgba(159,211,255,.4));z-index:12}
+.vig{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,4,10,.55) 100%);pointer-events:none;z-index:17}
+.scan{position:fixed;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);pointer-events:none;z-index:18}
+/* left: the QR */
+.qrcol{position:absolute;left:120px;top:160px;width:560px;z-index:6;display:flex;flex-direction:column;gap:22px}
+.qrcard{position:relative;width:560px;height:560px;padding:26px;border-radius:30px;background:#fff;box-shadow:0 0 0 6px rgba(56,214,196,.75),0 0 60px rgba(56,214,196,.45),0 30px 80px rgba(0,0,0,.6)}
+.qrcard svg{width:100%;height:100%;display:block}
+.qrcard::after{content:'';position:absolute;inset:-6px;border-radius:34px;box-shadow:0 0 0 2px rgba(255,255,255,.7);animation:qrp 2.4s ease-out infinite;pointer-events:none}@keyframes qrp{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+.qrlab{font:700 30px var(--mono);letter-spacing:.28em;color:#dffbff;text-align:center}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.steps div{padding:14px 12px;border-radius:16px;background:rgba(3,16,30,.78);border:1px solid rgba(56,214,196,.45);text-align:center}
+.steps b{display:block;font:400 46px/1 var(--cond);color:var(--sea)}.steps span{display:block;font:700 20px var(--body);color:#fff;margin-top:4px}.steps small{display:block;font:600 15px var(--body);color:#bfe3ee}
+/* right */
+.rcol{position:absolute;left:760px;right:120px;top:150px;bottom:110px;z-index:6}
+.kick{font:700 18px var(--mono);letter-spacing:.22em;color:var(--sea);white-space:nowrap}
+.head{width:660px}
+h1{font:400 76px/0.98 var(--cond);letter-spacing:.02em;margin-top:8px;text-shadow:0 6px 30px rgba(0,0,0,.5);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sub{font:600 23px/1.3 var(--body);color:#dffbff;margin-top:10px}.sub small{display:block;font-size:18px;color:#9fd2e0;margin-top:4px}
+.codebox{position:absolute;right:0;top:0;width:330px;height:330px;display:grid;place-items:center}
+.gs-ring{position:absolute;inset:0;width:100%;height:100%}
+.codebox .lab{position:absolute;top:58px;font:700 20px var(--mono);letter-spacing:.4em;color:#9fe7ff}
+.digits{font:800 150px/1 var(--mono);letter-spacing:.04em;color:#fff;text-shadow:0 0 40px rgba(56,214,196,.9),0 0 8px rgba(255,255,255,.6)}
+.digits.flip{animation:flip .5s ease-out}@keyframes flip{from{transform:rotateX(90deg);opacity:.2;filter:blur(2px)}to{transform:none;opacity:1}}
+.gs-secs{position:absolute;bottom:62px;font:700 22px var(--mono);color:#bfe3ee;letter-spacing:.2em}
+.lower{position:absolute;left:0;right:0;top:372px;bottom:0;display:grid;grid-template-columns:540px 1fr;gap:30px}
+.show{position:relative}
+.gs-card{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:24px;background:rgba(3,16,30,.86);border:2px solid var(--rc);box-shadow:0 0 40px color-mix(in srgb,var(--rc) 30%,transparent);opacity:0;transform:translateY(16px) scale(.98);transition:opacity .7s,transform .7s}
+.gs-card.on{opacity:1;transform:none;transition-delay:.35s}
+.gs-art{position:relative;height:210px;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,rgba(13,90,110,.6),rgba(4,16,38,.95))}
+.gs-ban svg{position:absolute;inset:0;width:100%;height:100%}
+.gs-fr .gs-av{width:150px;height:150px}.gs-comp svg{width:100%!important;height:100%!important;max-height:none!important}.gs-gen b{font:400 120px var(--cond);color:#fff}
+.gs-ttl{padding:0 20px;text-align:center}.gs-t{font:800 54px/1.15 var(--body)!important;letter-spacing:.01em}
+.gs-av{position:relative;border-radius:50%}.gs-av>svg:not(.eco-fsv){width:100%;height:100%;border-radius:50%;display:block}
+.gs-meta b{display:block;font:800 34px/1.05 var(--body)}.gs-meta i{display:block;font:600 21px var(--body);color:#9fd2e0;font-style:normal}.gs-meta small{display:block;font:600 16px var(--body);color:#cfe7ef;margin-top:6px}
+.gs-meta p{font:500 17px/1.35 var(--body);color:#bcd3dc;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gs-rar{display:inline-block;font:700 17px var(--mono);letter-spacing:.2em;color:var(--rc);text-transform:uppercase;margin-bottom:4px}
+.dots{position:absolute;left:0;right:0;bottom:-34px;display:flex;justify-content:center;gap:10px}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25)}.dots i.on{background:var(--sea)}
+.prev .lab2{font:700 18px var(--mono);letter-spacing:.18em;white-space:nowrap;color:#9fe7ff;margin-bottom:12px}
+.gs-hero{position:relative;border-radius:26px;overflow:hidden;background:rgba(3,16,30,.9);border:1px solid rgba(159,211,255,.3);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.gs-hban{position:relative;height:210px;overflow:hidden}.gs-hban svg{position:absolute;inset:0;width:100%;height:100%}
+.gs-hrow{position:relative;display:flex;align-items:flex-start;gap:34px;padding:0 30px 26px 46px;margin-top:-72px}
+.gs-hav{flex:none;width:150px;height:150px;box-shadow:0 0 0 6px #06121f}
+.gs-hcomp{position:absolute;left:196px;top:-6px;width:130px;height:92px;z-index:4}.gs-hcomp svg{width:100%;height:100%}
+.gs-hid{padding-top:84px;min-width:0}.gs-hid b{display:block;font:800 34px var(--body)}.gs-hid .gs-t{font-size:30px!important}
+.gs-rk{display:block;font:700 18px var(--mono);letter-spacing:.3em;color:#9aa4b2;margin-top:6px}
+.notes{margin-top:16px;display:flex;gap:14px;flex-wrap:wrap}.notes span{padding:10px 16px;border-radius:999px;border:1px solid rgba(56,214,196,.5);background:rgba(56,214,196,.1);font:700 19px var(--body);color:#dffbff}
+.none{position:absolute;inset:0;display:none;place-items:center;text-align:center;z-index:7}.none div{font:400 80px var(--cond)}.none p{font:600 26px var(--body);color:#bfe3ee}
+.off .qrcol,.off .rcol{display:none}.off .none{display:grid}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+  <div class="top"><span class="rec"><i></i>EVENT GIFT · CADEAU D'ÉVÉNEMENT</span><span>BIB · BED IN BLACK</span></div>
+  <div class="hud-line"></div>
+  <div class="qrcol"><div class="qrcard" id="qr"></div><div class="qrlab">SCAN · SCANNE</div>
+    <div class="steps"><div><b>1</b><span>Scan</span><small>Scanne le QR</small></div><div><b>2</b><span>Sign in</span><small>Connecte-toi</small></div><div><b>3</b><span>Type the code</span><small>Tape le code</small></div></div></div>
+  <div class="rcol">
+    <div class="head"><div class="kick" id="kick">CLASSIFIED SOUVENIRS · SOUVENIRS CLASSIFIÉS</div>
+    <h1 id="title">—</h1>
+    <div class="sub" id="sub"></div></div>
+    <div class="codebox" id="codebox"><div class="lab">CODE</div><div class="digits" id="digits">··</div><span class="gs-secs">20 s</span></div>
+    <div class="lower"><div class="show" id="show"></div><div class="prev"><div class="lab2">ON YOUR PROFILE · SUR TON PROFIL</div><div id="hero"></div>
+      <div class="notes"><span>Untradable · Non échangeable</span></div></div></div>
+  </div>
+  <div class="none"><div><div>NO GIFT CONFIGURED</div><p>Remote › Settings › Gift: paste the cinema key from the site (Gifts page).</p></div></div>
+</div>
+<div class="vig"></div><div class="scan"></div>
+<script src="/assets/bib-sea.js"></script>
+<script src="/assets/ecofx.js"></script>
+<script src="/assets/gift-show.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), st = $('stage'), G = window.GiftShow;
+  const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); st.style.transform = `translate(-50%,-50%) scale(${k})`; };
+  addEventListener('resize', fit); fit();
+  try { BibSea.start({ stage: st, floorY: 990, chestPref: 1700, chestScale: .5, tint: 'waiting' }); } catch (e) { console.warn('sea', e); }
+  let cur = null, t0 = 0, key = '', si = 0, rot = 0;
+  const live = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('codebox').insertAdjacentHTML('afterbegin', G.ringHTML());
+  function build(d) {
+    key = d.id + '|' + d.items.map(i => i.id).join(',');
+    $('qr').innerHTML = d.qr || '';
+    $('title').textContent = d.title || '';
+    const n = d.items.length;
+    $('sub').innerHTML = `${n} souvenir${n > 1 ? 's' : ''} for the agents in the room. Free, untradable, forever on your profile.<small>${n} souvenir${n > 1 ? 's' : ''} pour les agents présents dans la salle. Gratuits, non échangeables, pour toujours sur ton profil.</small>`;
+    $('show').innerHTML = d.items.map((it, i) => G.cardHTML(it, live).replace('class="gs-card"', `class="gs-card${i ? '' : ' on'}"`)).join('') + (n > 1 ? `<div class="dots">${d.items.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : '');
+    $('hero').innerHTML = G.hero(d.items, live);
+    document.querySelectorAll('.gs-ban svg').forEach(v => v.setAttribute('preserveAspectRatio', 'xMaxYMid slice'));   // keep the subject (right part) of a banner in the card
+    si = 0; clearInterval(rot);
+    if (n > 1) rot = setInterval(() => { const cs = [...document.querySelectorAll('.gs-card')], ds = [...document.querySelectorAll('.dots i')]; cs[si].classList.remove('on'); ds[si] && ds[si].classList.remove('on'); si = (si + 1) % cs.length; cs[si].classList.add('on'); ds[si] && ds[si].classList.add('on'); }, 6500);
+  }
+  G.poll((d, newStep, at) => {
+    st.classList.toggle('off', !d.on); if (!d.on) { cur = d; return; }
+    if ((d.id + '|' + d.items.map(i => i.id).join(',')) !== key) build(d);
+    cur = d; t0 = at;
+    if (newStep) { const g = $('digits'); g.textContent = d.code; g.classList.remove('flip'); void g.offsetWidth; g.classList.add('flip'); }
+  });
+  G.ticker(st, () => cur, () => t0);
+})();
+</script>
+</body>
+</html>

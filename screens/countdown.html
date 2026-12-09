@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BIB · Countdown</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&family=Michroma&display=swap" rel="stylesheet">
+<style id="bib-fonts">
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-bebas-neue-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-bebas-neue-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-jetbrains-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-jetbrains-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:block;src:url(/assets/font-jetbrains-mono-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:block;src:url(/assets/font-jetbrains-mono-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-michroma-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:block;src:url(/assets/font-michroma-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 /* BIB · countdown before the film (OBS: Browser source 1920×1080, tick "Refresh browser when scene becomes active").
    Starts as soon as it is shown. Length: add ?s=30 to the file address (default 10 seconds). ?intro=0 skips the 3 s opening, ?sound=0 mutes. Ends on black, ready for the film. */
@@ -16,7 +24,7 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:#f4f5f7}
 .corner{position:absolute;width:70px;height:70px;border:3px solid rgba(255,255,255,.85)}
 .c1{left:56px;top:56px;border-right:0;border-bottom:0}.c2{right:56px;top:56px;border-left:0;border-bottom:0}.c3{left:56px;bottom:56px;border-right:0;border-top:0}.c4{right:56px;bottom:56px;border-left:0;border-top:0}
 .top{position:absolute;left:120px;right:120px;top:92px;display:flex;justify-content:space-between;font:700 22px var(--mono);letter-spacing:.5em;color:#cfd2d8}
-.top2{position:absolute;left:120px;right:120px;top:140px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35);display:flex;justify-content:space-between;font:400 19px var(--mono);letter-spacing:.42em;color:#8b9099}
+.top2{position:absolute;left:120px;right:120px;top:140px;padding-top:16px;border-top:1px solid rgba(255,255,255,.35);display:flex;justify-content:space-between;font:400 22px var(--mono);letter-spacing:.4em;color:#b4bac4}
 .rec i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 16px var(--red);margin-right:14px;animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:.15}}
 .mid{position:absolute;inset:0;display:grid;place-items:center}
 .ring{position:relative;width:500px;height:500px;margin-top:56px}
@@ -27,11 +35,11 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;color:#f4f5f7}
 .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
 .num b{display:block;font:400 220px/1 var(--cond);letter-spacing:.01em;text-shadow:0 0 50px rgba(255,255,255,.25)}
 .num b.pop{animation:pop .9s cubic-bezier(.2,.9,.2,1)}@keyframes pop{0%{transform:scale(1.35);filter:blur(8px);opacity:.2}100%{transform:none;filter:none;opacity:1}}
-.num small{display:block;margin-top:6px;font:700 20px var(--mono);letter-spacing:.5em;color:#8b9099}
-.kick{position:absolute;left:0;right:0;top:208px;text-align:center;font:400 22px var(--mono);letter-spacing:.5em;color:#8b9099}
+.num small{display:block;margin-top:6px;font:700 20px var(--mono);letter-spacing:.5em;color:#b4bac4}
+.kick{position:absolute;left:0;right:0;top:208px;text-align:center;font:400 22px var(--mono);letter-spacing:.5em;color:#b4bac4}
 .kick b{display:block;margin-top:16px;font:400 44px var(--disp);letter-spacing:.08em;color:#fff}
 .bottom{position:absolute;left:0;right:0;bottom:110px;text-align:center;font:400 54px var(--disp);letter-spacing:.02em}
-.bottom small{display:block;margin-top:14px;font:400 22px var(--mono);letter-spacing:.45em;color:#8b9099}
+.bottom small{display:block;margin-top:14px;font:400 22px var(--mono);letter-spacing:.45em;color:#b4bac4}
 .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
 .vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.8) 100%);pointer-events:none}
 .final .ring .fg{stroke:var(--red);filter:drop-shadow(0 0 16px rgba(255,77,94,.7))}
