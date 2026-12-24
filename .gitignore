@@ -1,0 +1,5 @@
+cinema_config.json
+*.mp4
+*.mkv
+*.mp3
+__pycache__/
